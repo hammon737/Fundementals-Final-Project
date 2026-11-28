@@ -48,9 +48,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3437817788676874207, guid: db53eaf345e8c2149b583f2da33734d7, type: 3}
+      propertyPath: m_Constraints
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5363748401948813534, guid: db53eaf345e8c2149b583f2da33734d7, type: 3}
       propertyPath: m_Name
-      value: Box (5) Variant
+      value: Broken Box Variant
       objectReference: {fileID: 0}
     - target: {fileID: 5964005012542134507, guid: db53eaf345e8c2149b583f2da33734d7, type: 3}
       propertyPath: m_Sprite
