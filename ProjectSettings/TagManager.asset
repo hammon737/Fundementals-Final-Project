@@ -12,7 +12,7 @@ TagManager:
   - Water
   - UI
   - Enemy
-  - 
+  - Switch Levels
   - Hazards
   - Background
   - 
@@ -40,6 +40,18 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 716262189
+    locked: 0
+  - name: Boss
+    uniqueID: 3689914067
+    locked: 0
+  - name: Platform
+    uniqueID: 1314186659
+    locked: 0
+  - name: Players
+    uniqueID: 1411446129
     locked: 0
   m_RenderingLayers:
   - Default

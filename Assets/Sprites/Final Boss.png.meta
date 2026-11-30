@@ -204,7 +204,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 40
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -269,12 +269,12 @@ TextureImporter:
       name: Final Boss_0
       rect:
         serializedVersion: 2
-        x: 139
-        y: 2443
-        width: 274
-        height: 406
+        x: 0
+        y: 2400
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +291,12 @@ TextureImporter:
       name: Final Boss_1
       rect:
         serializedVersion: 2
-        x: 611
-        y: 2443
-        width: 282
-        height: 406
+        x: 480
+        y: 2400
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +313,12 @@ TextureImporter:
       name: Final Boss_2
       rect:
         serializedVersion: 2
-        x: 1091
-        y: 2443
-        width: 282
-        height: 406
+        x: 960
+        y: 2400
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +335,12 @@ TextureImporter:
       name: Final Boss_3
       rect:
         serializedVersion: 2
-        x: 1571
-        y: 2443
-        width: 282
-        height: 406
+        x: 1440
+        y: 2400
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +357,12 @@ TextureImporter:
       name: Final Boss_4
       rect:
         serializedVersion: 2
-        x: 2059
-        y: 2443
-        width: 274
-        height: 406
+        x: 1920
+        y: 2400
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +379,12 @@ TextureImporter:
       name: Final Boss_5
       rect:
         serializedVersion: 2
-        x: 55
-        y: 2247
-        width: 6
-        height: 10
+        x: 0
+        y: 1920
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,12 +401,12 @@ TextureImporter:
       name: Final Boss_6
       rect:
         serializedVersion: 2
-        x: 87
-        y: 1919
-        width: 366
-        height: 478
+        x: 480
+        y: 1920
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,12 +423,12 @@ TextureImporter:
       name: Final Boss_7
       rect:
         serializedVersion: 2
-        x: 535
-        y: 2247
-        width: 6
-        height: 10
+        x: 960
+        y: 1920
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,12 +445,12 @@ TextureImporter:
       name: Final Boss_8
       rect:
         serializedVersion: 2
-        x: 567
-        y: 1919
-        width: 366
-        height: 482
+        x: 1440
+        y: 1920
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,12 +467,12 @@ TextureImporter:
       name: Final Boss_9
       rect:
         serializedVersion: 2
-        x: 1015
-        y: 2247
-        width: 6
-        height: 10
+        x: 1920
+        y: 1920
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,12 +489,12 @@ TextureImporter:
       name: Final Boss_10
       rect:
         serializedVersion: 2
-        x: 1047
-        y: 1919
-        width: 366
-        height: 478
+        x: 0
+        y: 1440
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,12 +511,12 @@ TextureImporter:
       name: Final Boss_11
       rect:
         serializedVersion: 2
-        x: 1495
-        y: 2247
-        width: 6
-        height: 10
+        x: 480
+        y: 1440
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,12 +533,12 @@ TextureImporter:
       name: Final Boss_12
       rect:
         serializedVersion: 2
-        x: 1527
-        y: 1919
-        width: 366
-        height: 482
+        x: 960
+        y: 1440
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,12 +555,12 @@ TextureImporter:
       name: Final Boss_13
       rect:
         serializedVersion: 2
-        x: 1975
-        y: 2247
-        width: 6
-        height: 10
+        x: 1440
+        y: 1440
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,12 +577,12 @@ TextureImporter:
       name: Final Boss_14
       rect:
         serializedVersion: 2
-        x: 2007
-        y: 1919
-        width: 366
-        height: 478
+        x: 1920
+        y: 1440
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +599,12 @@ TextureImporter:
       name: Final Boss_15
       rect:
         serializedVersion: 2
-        x: 83
-        y: 1439
-        width: 366
-        height: 478
+        x: 0
+        y: 960
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +621,12 @@ TextureImporter:
       name: Final Boss_16
       rect:
         serializedVersion: 2
-        x: 563
-        y: 1439
-        width: 390
-        height: 478
+        x: 480
+        y: 960
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +643,12 @@ TextureImporter:
       name: Final Boss_17
       rect:
         serializedVersion: 2
-        x: 1051
-        y: 1439
-        width: 374
-        height: 478
+        x: 960
+        y: 960
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +665,12 @@ TextureImporter:
       name: Final Boss_18
       rect:
         serializedVersion: 2
-        x: 1523
-        y: 1439
-        width: 390
-        height: 478
+        x: 1440
+        y: 960
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +687,12 @@ TextureImporter:
       name: Final Boss_19
       rect:
         serializedVersion: 2
-        x: 2003
-        y: 1439
-        width: 366
-        height: 478
+        x: 1920
+        y: 960
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +709,12 @@ TextureImporter:
       name: Final Boss_20
       rect:
         serializedVersion: 2
-        x: 111
-        y: 1015
-        width: 306
-        height: 402
+        x: 0
+        y: 480
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +731,12 @@ TextureImporter:
       name: Final Boss_21
       rect:
         serializedVersion: 2
-        x: 619
-        y: 1039
-        width: 258
-        height: 346
+        x: 480
+        y: 480
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +753,12 @@ TextureImporter:
       name: Final Boss_22
       rect:
         serializedVersion: 2
-        x: 1111
-        y: 1071
-        width: 230
-        height: 294
+        x: 960
+        y: 480
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +775,12 @@ TextureImporter:
       name: Final Boss_23
       rect:
         serializedVersion: 2
-        x: 1619
-        y: 1091
-        width: 190
-        height: 262
+        x: 1440
+        y: 480
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +797,12 @@ TextureImporter:
       name: Final Boss_24
       rect:
         serializedVersion: 2
-        x: 2111
-        y: 1103
-        width: 170
-        height: 238
+        x: 1920
+        y: 480
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +819,12 @@ TextureImporter:
       name: Final Boss_25
       rect:
         serializedVersion: 2
-        x: 791
-        y: 1019
-        width: 6
-        height: 6
+        x: 1920
+        y: 0
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -837,583 +837,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Final Boss_26
-      rect:
-        serializedVersion: 2
-        x: 1271
-        y: 1019
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1af371aaae13c7730800000000000000
-      internalID: 3998125453143916449
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_27
-      rect:
-        serializedVersion: 2
-        x: 1751
-        y: 1019
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 98173f98f05404e20800000000000000
-      internalID: 3332739657295425929
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_28
-      rect:
-        serializedVersion: 2
-        x: 2231
-        y: 1019
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: be7ac6038eaaec590800000000000000
-      internalID: -7651990802634332181
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_29
-      rect:
-        serializedVersion: 2
-        x: 235
-        y: 995
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eb99438ad12c5c990800000000000000
-      internalID: -7366268182862718530
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_30
-      rect:
-        serializedVersion: 2
-        x: 311
-        y: 975
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c6d98efdf8ffa48e0800000000000000
-      internalID: -1708272115231711892
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_31
-      rect:
-        serializedVersion: 2
-        x: 791
-        y: 975
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5934679ae756864a0800000000000000
-      internalID: -6599913659228077163
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_32
-      rect:
-        serializedVersion: 2
-        x: 1271
-        y: 975
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b767594950bed9900800000000000000
-      internalID: 692968326885111419
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_33
-      rect:
-        serializedVersion: 2
-        x: 1751
-        y: 975
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 711d656a5df5e2be0800000000000000
-      internalID: -1500156254644416233
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_34
-      rect:
-        serializedVersion: 2
-        x: 2231
-        y: 975
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8044d1877408ff1b0800000000000000
-      internalID: -5620632765488872440
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_35
-      rect:
-        serializedVersion: 2
-        x: 215
-        y: 639
-        width: 134
-        height: 206
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7c82b07199621da60800000000000000
-      internalID: 7696975677111347399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_36
-      rect:
-        serializedVersion: 2
-        x: 711
-        y: 663
-        width: 106
-        height: 162
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 32bfd1bf7d0c2bb00800000000000000
-      internalID: 842948114135251747
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_37
-      rect:
-        serializedVersion: 2
-        x: 1211
-        y: 699
-        width: 78
-        height: 118
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 77c2fba28bfb0f310800000000000000
-      internalID: 1436859078843247735
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_38
-      rect:
-        serializedVersion: 2
-        x: 1707
-        y: 727
-        width: 50
-        height: 62
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3717697a70ea03ec0800000000000000
-      internalID: -3589177555114626701
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_39
-      rect:
-        serializedVersion: 2
-        x: 2199
-        y: 739
-        width: 26
-        height: 38
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1e691dd414254a4e0800000000000000
-      internalID: -1971360296449501471
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_40
-      rect:
-        serializedVersion: 2
-        x: 311
-        y: 539
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3b94ba3a852e201c0800000000000000
-      internalID: -4538816604105127501
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_41
-      rect:
-        serializedVersion: 2
-        x: 791
-        y: 539
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4d8d295e5245125a0800000000000000
-      internalID: -6547859861477861164
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_42
-      rect:
-        serializedVersion: 2
-        x: 1271
-        y: 539
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f830266aa932599e0800000000000000
-      internalID: -1615345744219077745
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_43
-      rect:
-        serializedVersion: 2
-        x: 1751
-        y: 539
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6394ffd958aacb920800000000000000
-      internalID: 3007466142034774326
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_44
-      rect:
-        serializedVersion: 2
-        x: 2231
-        y: 539
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4092ac18c245afbf0800000000000000
-      internalID: -289826675879171836
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_45
-      rect:
-        serializedVersion: 2
-        x: 311
-        y: 495
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 522a879973547ed60800000000000000
-      internalID: 7919374574854644261
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_46
-      rect:
-        serializedVersion: 2
-        x: 791
-        y: 495
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a8005594a18118460800000000000000
-      internalID: 7242096176966992010
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_47
-      rect:
-        serializedVersion: 2
-        x: 1271
-        y: 495
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dc01bf4cb8addd860800000000000000
-      internalID: 7556436043637657805
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_48
-      rect:
-        serializedVersion: 2
-        x: 1751
-        y: 495
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2102f0f5dc291eab0800000000000000
-      internalID: -4980538302134280174
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_49
-      rect:
-        serializedVersion: 2
-        x: 2231
-        y: 495
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 410478ec27422b9d0800000000000000
-      internalID: -2760103546114850796
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_50
-      rect:
-        serializedVersion: 2
-        x: 311
-        y: 59
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5ff293afdfb423cc0800000000000000
-      internalID: -3732837586939858955
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Final Boss_51
-      rect:
-        serializedVersion: 2
-        x: 311
-        y: 15
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a0bb08ed4b16c2270800000000000000
-      internalID: 8227058048754039562
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c58708bca69f8e84e85066cab2581588
     internalID: 0
     vertices: []
     indices: 
@@ -1421,7 +849,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":480.0,"y":480.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Final Boss_0: 6168148654558503887
       Final Boss_1: 1743731615662322613
@@ -1442,35 +872,9 @@ TextureImporter:
       Final Boss_23: 4425964050963872631
       Final Boss_24: -1286494038972488220
       Final Boss_25: 2404445055594856594
-      Final Boss_26: 3998125453143916449
-      Final Boss_27: 3332739657295425929
-      Final Boss_28: -7651990802634332181
-      Final Boss_29: -7366268182862718530
       Final Boss_3: -1650073602001749112
-      Final Boss_30: -1708272115231711892
-      Final Boss_31: -6599913659228077163
-      Final Boss_32: 692968326885111419
-      Final Boss_33: -1500156254644416233
-      Final Boss_34: -5620632765488872440
-      Final Boss_35: 7696975677111347399
-      Final Boss_36: 842948114135251747
-      Final Boss_37: 1436859078843247735
-      Final Boss_38: -3589177555114626701
-      Final Boss_39: -1971360296449501471
       Final Boss_4: 6304511869037897429
-      Final Boss_40: -4538816604105127501
-      Final Boss_41: -6547859861477861164
-      Final Boss_42: -1615345744219077745
-      Final Boss_43: 3007466142034774326
-      Final Boss_44: -289826675879171836
-      Final Boss_45: 7919374574854644261
-      Final Boss_46: 7242096176966992010
-      Final Boss_47: 7556436043637657805
-      Final Boss_48: -4980538302134280174
-      Final Boss_49: -2760103546114850796
       Final Boss_5: -1661032414763352598
-      Final Boss_50: -3732837586939858955
-      Final Boss_51: 8227058048754039562
       Final Boss_6: 5544764253965910174
       Final Boss_7: 3887978425908902951
       Final Boss_8: -181970784628280232
