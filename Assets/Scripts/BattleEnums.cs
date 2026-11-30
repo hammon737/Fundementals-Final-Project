@@ -1,3 +1,4 @@
+// Effects an ability can apply during combat.
 public enum SkillEffect
 {
     HealParty,
@@ -5,6 +6,7 @@ public enum SkillEffect
     BoostStats
 }
 
+// Broad inventory grouping used to decide how an item can be used.
 public enum ItemCategory
 {
     Consumable,
@@ -12,6 +14,7 @@ public enum ItemCategory
     Material
 }
 
+// Outcomes supported by usable item definitions.
 public enum ItemEffect
 {
     None,

@@ -9,7 +9,14 @@ public class LevelManager : MonoBehaviour
 
     public void LoadGame()
     {
+        // Give menu feedback time to play before replacing the scene.
         StartCoroutine(WaitAndLoad("Level 1", 1f));
+    }
+
+    public void LoadStoryRecap()
+    {
+        // Preserve the menu's existing button-feedback delay before opening the recap.
+        StartCoroutine(WaitAndLoad("Story Recap", 1f));
     }
 
     public void LoadGameOver()
@@ -36,11 +43,13 @@ public class LevelManager : MonoBehaviour
 
     public void RestartGameOnLoss()
     {
+        // Use the scene immediately before the current one in Build Settings as the retry target.
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
     }
 
     IEnumerator WaitAndLoad(string sceneName, float delay)
     {
+        // Use scaled game time so scene transitions respect pauses and slow motion.
         yield return new WaitForSeconds(delay);
         SceneManager.LoadScene(sceneName);
     }

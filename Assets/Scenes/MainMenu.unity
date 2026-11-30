@@ -1181,7 +1181,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2001272124}
         m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
-        m_MethodName: LoadGame
+        m_MethodName: LoadStoryRecap
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

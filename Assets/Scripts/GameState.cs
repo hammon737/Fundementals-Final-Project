@@ -29,6 +29,7 @@ public class GameState : MonoBehaviour
             return;
         }
 
+        // Keep the game-wide party and inventory alive when scenes are replaced.
         Instance = this;
         DontDestroyOnLoad(gameObject);
         if (party.Count == 0)
@@ -43,6 +44,7 @@ public class GameState : MonoBehaviour
 
     public void StartNewGame()
     {
+        // Reset the run before seeding its starting party, currency, and inventory.
         party.Clear();
         inventory.Clear();
         gold = Mathf.Max(0, startingGold);
@@ -87,6 +89,7 @@ public class GameState : MonoBehaviour
 
     public bool TryUseItem(ItemDefinition item, int partyMemberIndex)
     {
+        // Validate the target and item before changing either inventory or party state.
         if (item == null || item.IsKeyItem || item.Category != ItemCategory.Consumable)
             return false;
 
@@ -154,6 +157,7 @@ public class GameState : MonoBehaviour
         if (amount <= 0)
             return;
 
+        // Carry excess experience forward and fully restore a member on each level-up.
         foreach (PartyMemberState member in party)
         {
             if (member == null || member.Character == null)

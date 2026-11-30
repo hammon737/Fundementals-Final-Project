@@ -4,6 +4,7 @@ using UnityEngine;
 [Serializable]
 public sealed class PartyMemberState
 {
+    // Mutable run-time progress for a character; base stats remain in CharacterDefinition.
     [SerializeField] private CharacterDefinition character;
     [SerializeField, Min(1)] private int level = 1;
     [SerializeField, Min(0)] private int experience;
@@ -36,6 +37,7 @@ public sealed class PartyMemberState
 
     public int CurrentHP
     {
+        // Clamp writes and reads so health never exceeds the current character's maximum.
         get => Mathf.Clamp(currentHP, 0, MaxHP);
         set => currentHP = Mathf.Clamp(value, 0, MaxHP);
     }
@@ -50,6 +52,7 @@ public sealed class PartyMemberState
 [Serializable]
 public sealed class InventoryStack
 {
+    // One inventory entry groups identical item definitions into a single quantity.
     [SerializeField] private ItemDefinition item;
     [SerializeField, Min(0)] private int quantity;
 

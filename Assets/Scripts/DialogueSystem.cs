@@ -53,6 +53,7 @@ public class DialogueSystem : MonoBehaviour
 
 	private void Update()
 	{
+		// Reveal characters using unscaled time so dialogue still animates while gameplay is paused.
 		if (isShowing && revealedCharacterCount < fullDialogueLine.Length)
 		{
 			revealProgress += Mathf.Max(1f, charactersPerSecond) * Time.unscaledDeltaTime;
@@ -71,7 +72,7 @@ public class DialogueSystem : MonoBehaviour
 			Advance();
 	}
 
-	///Starts a dialogue sequence. Each line is shown in order.
+	/// <summary>Starts a dialogue sequence and displays its first line.</summary>
 	public void StartDialogue(DialogueLine[] lines)
 	{
 		if (lines == null || lines.Length == 0)
@@ -85,7 +86,7 @@ public class DialogueSystem : MonoBehaviour
 		ShowCurrentLine();
 	}
 
-	///Displays the next line, or closes the dialogue after the last line.
+	/// <summary>Finishes the current typewriter line, advances, or closes the sequence.</summary>
 	public void Advance()
 	{
 		if (!isShowing)
@@ -127,6 +128,7 @@ public class DialogueSystem : MonoBehaviour
 
 	private void BuildUIIfNeeded()
 	{
+		// Build only the missing UI pieces, allowing scenes to supply their own overrides.
 		if (canvas == null)
 		{
 			GameObject canvasObject = new GameObject("Dialogue Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

@@ -20,6 +20,7 @@ public class AudioManager : MonoBehaviour
     {
         if (instance != null)
         {
+            // Discard duplicates so the original persistent manager remains in control.
             gameObject.SetActive(false);
             Destroy(gameObject);
         }
@@ -42,6 +43,7 @@ public class AudioManager : MonoBehaviour
     {
         if (clip != null)
         {
+            // Play at the camera so the one-shot remains audible in the current scene.
             AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position, volume);
         }
         else

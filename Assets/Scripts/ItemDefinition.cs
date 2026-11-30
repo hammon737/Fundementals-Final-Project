@@ -3,6 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Parallax/Item")]
 public sealed class ItemDefinition : ScriptableObject
 {
+    // Reusable item data; inventory quantities are tracked separately in GameState.
     [SerializeField] private string displayName = "Item";
     [SerializeField] private ItemCategory category = ItemCategory.Consumable;
     [SerializeField] private ItemEffect effect = ItemEffect.HealHP;
@@ -13,5 +14,6 @@ public sealed class ItemDefinition : ScriptableObject
     public ItemCategory Category => category;
     public ItemEffect Effect => effect;
     public int EffectAmount => Mathf.Max(0, effectAmount);
+    // Treat either the explicit flag or the category as authoritative.
     public bool IsKeyItem => isKeyItem || category == ItemCategory.KeyItem;
 }

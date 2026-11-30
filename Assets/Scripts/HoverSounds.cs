@@ -8,6 +8,7 @@ public class HoverSounds : MonoBehaviour, IPointerEnterHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        // UI pointer events call this when the cursor enters the attached element.
         if (audioSource != null && hoverClip != null)
         {
             audioSource.PlayOneShot(hoverClip);

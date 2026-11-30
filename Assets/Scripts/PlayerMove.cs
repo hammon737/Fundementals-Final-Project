@@ -15,11 +15,13 @@ public class PlayerMove : MonoBehaviour
 
     private void Start()
     {
+        // Cache optional animation support alongside the required physics body.
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
     }
     public void OnMove(InputValue value)
     {
+        // PlayerInput calls this callback; normalize diagonals to preserve move speed.
         if (movementPaused)
             return;
 
@@ -74,6 +76,7 @@ public class PlayerMove : MonoBehaviour
         if (!paused)
             return;
 
+        // Clear both input and physics velocity so a battle cannot leave the player drifting.
         movementInput = Vector2.zero;
         if (rb != null)
             rb.linearVelocity = Vector2.zero;

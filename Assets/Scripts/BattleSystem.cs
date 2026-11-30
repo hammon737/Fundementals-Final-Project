@@ -9,6 +9,7 @@ using TMPro;
 
 public class BattleSystem : MonoBehaviour
 {
+    // Enemy HP is copied from its definition for each encounter, rather than stored on the shared asset.
     private sealed class EnemyState
     {
         public EnemyDefinition Definition;
@@ -44,6 +45,8 @@ public class BattleSystem : MonoBehaviour
     [SerializeField] private GameState gameState;
     [SerializeField] private float actionDelay = 0.6f;
     [SerializeField, Min(0.1f)] private float transitionDuration = 0.8f;
+    // Start the revealed battle slightly enlarged, then settle to its normal overlay size.
+    [SerializeField, Range(1f, 1.5f)] private float transitionZoomScale = 1.12f;
     [SerializeField] private Sprite defaultBattleRoomBackground;
     [SerializeField] private TMP_FontAsset battleOptionsFont;
     [SerializeField] private TMP_FontAsset statusFont;
@@ -59,6 +62,7 @@ public class BattleSystem : MonoBehaviour
     readonly List<TextMeshProUGUI> targetIndicators = new List<TextMeshProUGUI>();
     readonly Dictionary<PartyMemberState, int> attackStatBoosts = new Dictionary<PartyMemberState, int>();
     readonly Dictionary<PartyMemberState, int> defenseStatBoosts = new Dictionary<PartyMemberState, int>();
+    // These references are cached so combat updates can refresh the runtime-built HUD without searching it.
     Canvas battleCanvas;
     GameObject battlePanel;
     Image roomBackgroundImage;
@@ -98,6 +102,7 @@ public class BattleSystem : MonoBehaviour
     {
         if (gameState == null)
             gameState = GameState.Instance;
+        // Create the reusable HUD before a trigger can ask this component to start combat.
         BuildUI();
         battlePanel.SetActive(false);
     }
@@ -107,6 +112,7 @@ public class BattleSystem : MonoBehaviour
         if (!isBattleActive || isResolvingTurn || isTransitioning)
             return;
 
+        // Target and spell menus handle their own navigation before the main action menu.
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
             return;
@@ -150,6 +156,7 @@ public class BattleSystem : MonoBehaviour
             return false;
         }
 
+        // Reset encounter-only state and copy valid enemy definitions into mutable battle records.
         enemies.Clear();
         foreach (EnemyDefinition definition in encounterEnemies)
         {
@@ -174,13 +181,8 @@ public class BattleSystem : MonoBehaviour
         currentMemberIndex = 0;
         actionsThisRound = 0;
         selectedActionIndex = 0;
-        BuildUI();
-        BuildPartyRows();
-        BuildEnemyRows();
-        SetBattleRoomBackground(battleRoomBackground != null ? battleRoomBackground : defaultBattleRoomBackground);
-        SetMessage("Enemies approach! Select a command.");
-        RefreshUI();
-        StartCoroutine(TransitionIntoBattle());
+        // Defer encounter-specific UI work until the field is hidden by the transition flash.
+        StartCoroutine(TransitionIntoBattle(battleRoomBackground));
         return true;
     }
 
@@ -190,6 +192,7 @@ public class BattleSystem : MonoBehaviour
         if (enemies.Find(enemy => enemy.HP > 0) == null)
             return;
 
+        // Attacks need a living target, so damage is resolved only after target selection.
         OpenEnemyTargetMenu(ResolveAttack, false);
     }
 
@@ -214,6 +217,7 @@ public class BattleSystem : MonoBehaviour
     public void Defend()
     {
         if (!CanAct()) return;
+        // Defending reduces incoming damage for the next enemy phase.
         defending = true;
         PartyMemberState member = GetNextLivingMember();
         SetMessage((member != null ? member.Character.DisplayName : "The party") + " braces for the next attack.");
@@ -223,6 +227,7 @@ public class BattleSystem : MonoBehaviour
     public void UseItem()
     {
         if (!CanAct()) return;
+        // Pick the first useful consumable and a suitable party member automatically.
         ItemDefinition usableItem = FindUsefulItem(out PartyMemberState target);
         bool boostsAttack = usableItem != null && usableItem.Effect == ItemEffect.BoostAttack;
         bool boostsDefense = usableItem != null && usableItem.Effect == ItemEffect.BoostDefense;
@@ -262,6 +267,7 @@ public class BattleSystem : MonoBehaviour
     public void UseSkill()
     {
         if (!CanAct()) return;
+        // Only offer the acting member's assigned skills in the spell menu.
         PartyMemberState user = GetCurrentLivingMember();
         if (user == null) return;
         List<SkillDefinition> skills = new List<SkillDefinition>();
@@ -283,6 +289,7 @@ public class BattleSystem : MonoBehaviour
     private void CastSkill(SkillDefinition skill, EnemyState damageTarget = null)
     {
         if (!CanAct() || skill == null) return;
+        // Validate resources and targets before consuming MP or applying a skill effect.
         PartyMemberState user = GetCurrentLivingMember();
         if (user == null || user.CurrentMP < skill.MPCost)
         {
@@ -346,6 +353,7 @@ public class BattleSystem : MonoBehaviour
     public void Flee()
     {
         if (!CanAct()) return;
+        // Escape is a coin flip; failure consumes the party's action and triggers the enemy phase.
         if (Random.value < 0.5f)
         {
             isBattleActive = false;
@@ -362,6 +370,7 @@ public class BattleSystem : MonoBehaviour
 
     private IEnumerator EnemyTurn()
     {
+        // Each surviving enemy attacks once; a party defeat ends the phase immediately.
         isResolvingTurn = true;
         SetButtons(false);
         yield return new WaitForSecondsRealtime(Mathf.Max(0f, actionDelay));
@@ -405,6 +414,7 @@ public class BattleSystem : MonoBehaviour
         SetButtons(false);
         if (victory)
         {
+            // Only victories grant rewards; each possible drop is rolled independently.
             int experience = 0;
             int gold = 0;
             foreach (EnemyState enemy in enemies)
@@ -431,6 +441,7 @@ public class BattleSystem : MonoBehaviour
 
     private IEnumerator CloseBattleAfterDelay()
     {
+        // Keep the result message visible before the closing scene transition.
         yield return new WaitForSecondsRealtime(2.5f);
         if (battlePanel != null && !isBattleActive)
             yield return TransitionOutOfBattle();
@@ -443,6 +454,7 @@ public class BattleSystem : MonoBehaviour
 
     private PartyMemberState GetNextLivingMember()
     {
+        // Advance the turn pointer past the current actor; lookup skips anyone already down.
         PartyMemberState member = GetCurrentLivingMember();
         if (member != null)
             currentMemberIndex = (currentMemberIndex + 1) % gameState.Party.Count;
@@ -466,6 +478,7 @@ public class BattleSystem : MonoBehaviour
 
     private void CompletePartyAction()
     {
+        // Start the enemy phase after every living party member has acted once.
         actionsThisRound++;
         if (actionsThisRound >= GetLivingPartyCount())
         {
@@ -504,6 +517,7 @@ public class BattleSystem : MonoBehaviour
 
     private PartyMemberState FindRandomLivingMember()
     {
+        // Build the eligible target list first so defeated members cannot be selected.
         List<PartyMemberState> living = new List<PartyMemberState>();
         foreach (PartyMemberState member in gameState.Party)
         {
@@ -515,6 +529,7 @@ public class BattleSystem : MonoBehaviour
 
     private PartyMemberState FindMostInjuredMember()
     {
+        // Healing targets the living member with the lowest HP percentage, not the lowest raw HP.
         PartyMemberState result = null;
         float lowestHealthRatio = 1f;
         foreach (PartyMemberState member in gameState.Party)
@@ -533,6 +548,7 @@ public class BattleSystem : MonoBehaviour
 
     private void AddStatBoost(Dictionary<PartyMemberState, int> boosts, PartyMemberState member, int amount)
     {
+        // Accumulate boosts for this battle without modifying the character's shared base stats.
         if (member == null || amount <= 0) return;
         boosts.TryGetValue(member, out int currentBoost);
         boosts[member] = currentBoost + amount;
@@ -564,6 +580,7 @@ public class BattleSystem : MonoBehaviour
 
     private ItemDefinition FindUsefulItem(out PartyMemberState target)
     {
+        // Skip unusable items and return the first consumable that can help a valid target.
         target = null;
         foreach (InventoryStack stack in gameState.Inventory)
         {
@@ -607,6 +624,7 @@ public class BattleSystem : MonoBehaviour
 
     private void BuildUI()
     {
+        // Build a persistent overlay once; encounter-specific rows are rebuilt when combat starts.
         if (battleCanvas == null)
         {
             GameObject canvasObject = new GameObject("Battle Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -682,6 +700,7 @@ public class BattleSystem : MonoBehaviour
 
     private RectTransform CreateStageSprite(string objectName, Transform parent, Vector2 anchor, Vector2 size, Sprite sprite, out Image image)
     {
+        // Stage sprites have separate transforms so they can slide into view during the transition.
         GameObject actor = new GameObject(objectName, typeof(RectTransform), typeof(Image), typeof(Outline));
         actor.transform.SetParent(parent, false);
         RectTransform rect = actor.GetComponent<RectTransform>();
@@ -713,13 +732,25 @@ public class BattleSystem : MonoBehaviour
         roomBackgroundImage.color = background != null ? Color.white : new Color(0.18f, 0.2f, 0.22f, 1f);
     }
 
-    private IEnumerator TransitionIntoBattle()
+    private IEnumerator TransitionIntoBattle(Sprite battleRoomBackground)
     {
+        // Cover the field first so encounter-specific HUD work happens behind the flash.
         transitionCurtain.gameObject.SetActive(true);
-        yield return FadeTransitionCurtain(0f, 1f, transitionDuration * 0.5f, false);
+        transitionCurtain.color = Color.clear;
+        yield return FadeTransitionCurtain(0f, 1f, transitionDuration * 0.2f, Color.white, false, false);
+
+        BuildUI();
+        BuildPartyRows();
+        BuildEnemyRows();
+        SetBattleRoomBackground(battleRoomBackground != null ? battleRoomBackground : defaultBattleRoomBackground);
+        SetMessage("Enemies approach! Select a command.");
+        RefreshUI();
+
         battlePanel.SetActive(true);
+        battlePanel.transform.localScale = Vector3.one * transitionZoomScale;
         SetStageActorsPosition(0f);
-        yield return FadeTransitionCurtain(1f, 0f, transitionDuration * 0.5f, true);
+        yield return FadeTransitionCurtain(1f, 0f, transitionDuration * 0.8f, Color.white, true, true);
+        battlePanel.transform.localScale = Vector3.one;
         transitionCurtain.gameObject.SetActive(false);
         isTransitioning = false;
         RefreshUI();
@@ -729,17 +760,18 @@ public class BattleSystem : MonoBehaviour
     {
         isTransitioning = true;
         transitionCurtain.gameObject.SetActive(true);
-        transitionCurtain.color = new Color(0f, 0f, 0f, 0f);
-        yield return FadeTransitionCurtain(0f, 1f, transitionDuration * 0.5f, false);
+        transitionCurtain.color = Color.clear;
+        yield return FadeTransitionCurtain(0f, 1f, transitionDuration * 0.5f, Color.black, false, false);
         battlePanel.SetActive(false);
-        yield return FadeTransitionCurtain(1f, 0f, transitionDuration * 0.5f, false);
+        yield return FadeTransitionCurtain(1f, 0f, transitionDuration * 0.5f, Color.black, false, false);
         transitionCurtain.gameObject.SetActive(false);
         isTransitioning = false;
         BattleClosed?.Invoke();
     }
 
-    private IEnumerator FadeTransitionCurtain(float from, float to, float duration, bool slideActors)
+    private IEnumerator FadeTransitionCurtain(float from, float to, float duration, Color tint, bool slideActors, bool zoomBattlePanel)
     {
+        // One eased progress value keeps the tint, actor slide, and optional zoom in sync.
         float elapsed = 0f;
         float safeDuration = Mathf.Max(0.01f, duration);
         while (elapsed < safeDuration)
@@ -747,14 +779,22 @@ public class BattleSystem : MonoBehaviour
             elapsed += Time.unscaledDeltaTime;
             float progress = Mathf.Clamp01(elapsed / safeDuration);
             float easedProgress = progress * progress * (3f - 2f * progress);
-            transitionCurtain.color = new Color(0f, 0f, 0f, Mathf.Lerp(from, to, easedProgress));
+            Color curtainColor = tint;
+            curtainColor.a = Mathf.Lerp(from, to, easedProgress);
+            transitionCurtain.color = curtainColor;
             if (slideActors)
                 SetStageActorsPosition(easedProgress);
+            if (zoomBattlePanel)
+                battlePanel.transform.localScale = Vector3.one * Mathf.Lerp(transitionZoomScale, 1f, easedProgress);
             yield return null;
         }
-        transitionCurtain.color = new Color(0f, 0f, 0f, to);
+        Color finalColor = tint;
+        finalColor.a = to;
+        transitionCurtain.color = finalColor;
         if (slideActors)
             SetStageActorsPosition(1f);
+        if (zoomBattlePanel)
+            battlePanel.transform.localScale = Vector3.one;
     }
 
     private void SetStageActorsPosition(float progress)
@@ -866,6 +906,7 @@ public class BattleSystem : MonoBehaviour
 
     private void OpenEnemyTargetMenu(System.Action<EnemyState> onTargetSelected, bool returnToSpellMenu)
     {
+        // The callback lets attacks and offensive spells share the same target-selection UI.
         List<EnemyState> livingEnemies = enemies.FindAll(enemy => enemy.HP > 0);
         if (livingEnemies.Count == 0)
         {
@@ -901,6 +942,7 @@ public class BattleSystem : MonoBehaviour
     private GameObject CreateChoiceButton(Transform parent, string label, int index, int rowCount, bool interactable,
         UnityEngine.Events.UnityAction action, List<Button> buttons, List<Image> backgrounds, List<TextMeshProUGUI> indicators, string labelName)
     {
+        // Divide the menu's available height evenly among options and bind its callback.
         GameObject item = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline));
         item.transform.SetParent(parent, false);
         RectTransform rect = item.GetComponent<RectTransform>();
@@ -925,6 +967,7 @@ public class BattleSystem : MonoBehaviour
 
     private void ClearChoiceItems(Transform menu, TextMeshProUGUI title, List<Button> buttons, List<Image> backgrounds, List<TextMeshProUGUI> indicators)
     {
+        // Preserve the menu title while removing buttons from the previous selection list.
         for (int i = menu.childCount - 1; i >= 0; i--)
             if (menu.GetChild(i).gameObject != title.gameObject)
                 Destroy(menu.GetChild(i).gameObject);
@@ -943,6 +986,7 @@ public class BattleSystem : MonoBehaviour
 
     private void HandleChoiceInput(Keyboard keyboard, System.Collections.Generic.IList<Button> buttons, ref int selectedIndex, System.Action refresh)
     {
+        // Wrap navigation at either end and skip disabled options when moving through a menu.
         int direction = keyboard.upArrowKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame ? -1
             : keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame ? 1 : 0;
         if (direction != 0 && buttons.Count > 0)
@@ -964,6 +1008,7 @@ public class BattleSystem : MonoBehaviour
 
     private void SelectEnemyTarget(EnemyState target)
     {
+        // Recheck the target because it may have been defeated while the menu was open.
         if (!CanAct() || target == null || target.HP <= 0)
         {
             CloseEnemyTargetMenu(true);
@@ -979,6 +1024,7 @@ public class BattleSystem : MonoBehaviour
 
     private void CloseEnemyTargetMenu(bool restoreSpellMenu)
     {
+        // Offensive spells return to their spell list when targeting is cancelled.
         isTargetMenuOpen = false;
         pendingEnemyTargetAction = null;
         if (targetMenuRoot != null)
@@ -1009,6 +1055,7 @@ public class BattleSystem : MonoBehaviour
 
     private void RefreshChoiceSelection(System.Collections.Generic.IList<Button> buttons, System.Collections.Generic.IList<Image> backgrounds, System.Collections.Generic.IList<TextMeshProUGUI> indicators, int selectedIndex)
     {
+        // Mirror the selected option in both button highlighting and the arrow indicator.
         for (int i = 0; i < buttons.Count; i++)
         {
             bool selected = i == selectedIndex && buttons[i].interactable;
@@ -1022,6 +1069,7 @@ public class BattleSystem : MonoBehaviour
 
     private void OpenSpellMenu(PartyMemberState user, List<SkillDefinition> skills)
     {
+        // Damage spells lead to target selection; healing and buffs resolve without an enemy target.
         isSpellMenuOpen = true;
         selectedSpellIndex = 0;
         spellMenuTitle.text = user.Character.DisplayName + " - Spells (" + user.CurrentMP + " MP)";
@@ -1054,6 +1102,7 @@ public class BattleSystem : MonoBehaviour
 
     private void CloseSpellMenu()
     {
+        // Return focus to the Skill command after leaving the spell list.
         isSpellMenuOpen = false;
         if (spellMenuRoot != null)
             spellMenuRoot.SetActive(false);
@@ -1069,6 +1118,26 @@ public class BattleSystem : MonoBehaviour
 
     private void BuildPartyRows()
     {
+        if (gameState == null || partyStatusRoot == null) return;
+        if (partyRows.Count == gameState.Party.Count)
+        {
+            // Reuse the existing status panels when the roster size is stable; update only each battler sprite.
+            for (int i = 0; i < partyRows.Count; i++)
+            {
+                PartyMemberState member = gameState.Party[i];
+                Sprite battler = member != null && member.Character != null
+                    ? (member.Character.BattleSprite != null ? member.Character.BattleSprite : member.Character.Portrait)
+                    : null;
+                partyRows[i].battleSprite.sprite = battler;
+                partyRows[i].battleSprite.enabled = battler != null;
+                partyRows[i].battleSprite.preserveAspect = battler != null;
+                if (partyRows[i].battleSpriteRoot != null)
+                    partyRows[i].battleSpriteRoot.gameObject.SetActive(battler != null);
+            }
+            return;
+        }
+
+        // Recreate party panels only when the roster size changes.
         foreach (PartyMemberUI previousRow in partyRows)
         {
             if (previousRow.root != null)
@@ -1077,7 +1146,6 @@ public class BattleSystem : MonoBehaviour
                 Destroy(previousRow.battleSpriteRoot.gameObject);
         }
         partyRows.Clear();
-        if (gameState == null || partyStatusRoot == null) return;
         int count = gameState.Party.Count;
         float gap = 0.012f;
         float width = count == 0 ? 0f : (1f - gap * (count - 1)) / count;
@@ -1134,7 +1202,22 @@ public class BattleSystem : MonoBehaviour
 
     private void BuildEnemyRows()
     {
+        // Create one stage row per enemy; target-selection buttons are built separately as needed.
         if (enemyListRoot == null) return;
+        if (enemyRows.Count == enemies.Count)
+        {
+            // Encounters with the same enemy count can reuse their stage UI instead of rebuilding it.
+            for (int i = 0; i < enemyRows.Count; i++)
+            {
+                Sprite artwork = enemies[i].Definition.Artwork;
+                enemyRows[i].battleSprite.sprite = artwork;
+                enemyRows[i].battleSprite.enabled = artwork != null;
+                enemyRows[i].battleSprite.preserveAspect = artwork != null;
+                enemyRows[i].root.SetActive(true);
+            }
+            return;
+        }
+
         for (int i = enemyListRoot.childCount - 1; i >= 0; i--)
             Destroy(enemyListRoot.GetChild(i).gameObject);
         enemyRows.Clear();
@@ -1171,6 +1254,7 @@ public class BattleSystem : MonoBehaviour
 
     private void RefreshUI()
     {
+        // Reflect current combat state in party/enemy stats, gauges, and turn indicators.
         if (gameState == null || partyRows.Count == 0) return;
         for (int i = 0; i < partyRows.Count && i < gameState.Party.Count; i++)
         {
@@ -1227,6 +1311,7 @@ public class BattleSystem : MonoBehaviour
 
     private void SetButtons(bool interactable)
     {
+        // Keep button availability and keyboard selection aligned with the currently open menu.
         if (actionButtons[0] == null) return;
         for (int i = 0; i < actionButtons.Length; i++)
         {
