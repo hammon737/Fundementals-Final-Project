@@ -27,8 +27,7 @@ MonoBehaviour:
     text: S-Seriously...! ALL OF YOU NEED TO GO, RIGHT N-
     portrait: {fileID: 0}
   - speaker: Sephiroth
-    text: So I was correct. This is not the world that I originate from. Not in the
-      slightest.
+    text: This is not where I originate... so my hunch was correct.
     portrait: {fileID: 0}
   - speaker: Maya
     text: Urk- Wh-Who is that...?! Their magic... it's so oppressive, I'm struggling
@@ -55,7 +54,7 @@ MonoBehaviour:
     text: ...His name is Sephiroth.
     portrait: {fileID: 0}
   - speaker: Sephiroth
-    text: ...Your awareness of me is flattering.
+    text: Your awareness of me is flattering.
     portrait: {fileID: 0}
   - speaker: Sephiroth
     text: Show me your strength, all of you...
