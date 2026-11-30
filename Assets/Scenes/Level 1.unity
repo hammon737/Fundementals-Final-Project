@@ -476,6 +476,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1410600220}
     m_Modifications:
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 1858388790}
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
     - target: {fileID: 5549149929930895006, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
       propertyPath: m_Name
       value: Spider Enemy
@@ -523,90 +543,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5549149929930895006, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 139204062}
-    - targetCorrespondingSourceObject: {fileID: 5549149929930895006, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 139204061}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
 --- !u!4 &139204059 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7484288089825408354, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
   m_PrefabInstance: {fileID: 139204058}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &139204060 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5549149929930895006, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
-  m_PrefabInstance: {fileID: 139204058}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &139204061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139204060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a48646e93f9f8945a41b3b2f2cd0fae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NormalBattleTrigger
-  battleSystem: {fileID: 1506028701}
-  encounterEnemies:
-  - {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
-  - {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
-  - {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
-  battleRoomBackground: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
-  battleMusic: {fileID: 1858388790}
-  playerTag: Player
---- !u!61 &139204062
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139204060}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.42, y: 0.38}
-    newSize: {x: 0.42, y: 0.38}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.42, y: 0.38}
-  m_EdgeRadius: 0
 --- !u!1 &256399114
 GameObject:
   m_ObjectHideFlags: 0
@@ -5036,92 +4979,32 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 1858388790}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: fe7cbf176400db94e85dd0214dd807de, type: 2}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 312310726}
-    - targetCorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 312310725}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
 --- !u!4 &312310723 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5231875696033784842, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
   m_PrefabInstance: {fileID: 312310722}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &312310724 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-  m_PrefabInstance: {fileID: 312310722}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &312310725
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 312310724}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a48646e93f9f8945a41b3b2f2cd0fae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NormalBattleTrigger
-  battleSystem: {fileID: 1506028701}
-  encounterEnemies:
-  - {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
-  - {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
-  battleRoomBackground: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
-  battleMusic: {fileID: 1858388790}
-  playerTag: Player
---- !u!61 &312310726
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 312310724}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.9, y: 0.94}
-    newSize: {x: 0.9, y: 0.94}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.9, y: 0.94}
-  m_EdgeRadius: 0
 --- !u!1001 &354591319
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5872,92 +5755,32 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 1858388790}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 437921596}
-    - targetCorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 437921595}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
 --- !u!4 &437921593 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5231875696033784842, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
   m_PrefabInstance: {fileID: 437921592}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &437921594 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-  m_PrefabInstance: {fileID: 437921592}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &437921595
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 437921594}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a48646e93f9f8945a41b3b2f2cd0fae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NormalBattleTrigger
-  battleSystem: {fileID: 1506028701}
-  encounterEnemies:
-  - {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
-  - {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
-  battleRoomBackground: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
-  battleMusic: {fileID: 1858388790}
-  playerTag: Player
---- !u!61 &437921596
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 437921594}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.9, y: 0.94}
-    newSize: {x: 0.9, y: 0.94}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.9, y: 0.94}
-  m_EdgeRadius: 0
 --- !u!1 &594037757
 GameObject:
   m_ObjectHideFlags: 0
@@ -71386,92 +71209,32 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 1858388790}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1355740630}
-    - targetCorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1355740629}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
 --- !u!4 &1355740627 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5231875696033784842, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
   m_PrefabInstance: {fileID: 1355740626}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1355740628 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-  m_PrefabInstance: {fileID: 1355740626}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1355740629
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1355740628}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a48646e93f9f8945a41b3b2f2cd0fae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NormalBattleTrigger
-  battleSystem: {fileID: 1506028701}
-  encounterEnemies:
-  - {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
-  - {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
-  battleRoomBackground: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
-  battleMusic: {fileID: 1858388790}
-  playerTag: Player
---- !u!61 &1355740630
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1355740628}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.9, y: 0.94}
-    newSize: {x: 0.9, y: 0.94}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.9, y: 0.94}
-  m_EdgeRadius: 0
 --- !u!1 &1410600219
 GameObject:
   m_ObjectHideFlags: 0
@@ -71657,17 +71420,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1506028703}
   m_SourcePrefab: {fileID: 100100000, guid: 23d264cedf64c1f43a29c861db6a2db0, type: 3}
---- !u!114 &1506028701 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7733452248230055076, guid: 23d264cedf64c1f43a29c861db6a2db0, type: 3}
-  m_PrefabInstance: {fileID: 1506028700}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1506028702}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 12892c03f8ac1294f8b66e4c9b7326f4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BattlePresentationUI
 --- !u!1 &1506028702 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1914946764743837806, guid: 23d264cedf64c1f43a29c861db6a2db0, type: 3}
@@ -71939,6 +71691,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1410600220}
     m_Modifications:
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 1858388790}
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
     - target: {fileID: 5572234749441068363, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 31.406761
@@ -71979,10 +71739,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7291527769073510723, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
-      propertyPath: m_SortingOrder
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 8501578699255671051, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
       propertyPath: m_Name
       value: Basic Enemy
@@ -71990,88 +71746,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8501578699255671051, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1544762815}
-    - targetCorrespondingSourceObject: {fileID: 8501578699255671051, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1544762814}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
 --- !u!4 &1544762812 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5572234749441068363, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
   m_PrefabInstance: {fileID: 1544762811}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1544762813 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8501578699255671051, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
-  m_PrefabInstance: {fileID: 1544762811}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1544762814
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544762813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a48646e93f9f8945a41b3b2f2cd0fae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NormalBattleTrigger
-  battleSystem: {fileID: 1506028701}
-  encounterEnemies:
-  - {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
-  battleRoomBackground: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
-  battleMusic: {fileID: 1858388790}
-  playerTag: Player
---- !u!61 &1544762815
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544762813}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.42, y: 0.7}
-    newSize: {x: 0.42, y: 0.7}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.42, y: 0.7}
-  m_EdgeRadius: 0
 --- !u!1001 &1600597127
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72124,93 +71805,32 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 1858388790}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: fe7cbf176400db94e85dd0214dd807de, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1600597131}
-    - targetCorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1600597130}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
 --- !u!4 &1600597128 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5231875696033784842, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
   m_PrefabInstance: {fileID: 1600597127}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1600597129 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
-  m_PrefabInstance: {fileID: 1600597127}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1600597130
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1600597129}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a48646e93f9f8945a41b3b2f2cd0fae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NormalBattleTrigger
-  battleSystem: {fileID: 1506028701}
-  encounterEnemies:
-  - {fileID: 11400000, guid: fe7cbf176400db94e85dd0214dd807de, type: 2}
-  - {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
-  - {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
-  battleRoomBackground: {fileID: 6173811780502211779, guid: b9cb317db10dae349ab019380560d937, type: 3}
-  battleMusic: {fileID: 1858388790}
-  playerTag: Player
---- !u!61 &1600597131
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1600597129}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.9, y: 0.94}
-    newSize: {x: 0.9, y: 0.94}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.9, y: 0.94}
-  m_EdgeRadius: 0
 --- !u!1 &1675672911
 GameObject:
   m_ObjectHideFlags: 0
@@ -88135,7 +87755,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 9727c77d2e4aa284e9d1ad6f056314bc, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.653
   m_Pitch: 1
   Loop: 0
@@ -88502,7 +88122,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

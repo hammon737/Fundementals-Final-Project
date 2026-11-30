@@ -655,8 +655,6 @@ public class BattleSystem : MonoBehaviour
         GameObject room = CreateRect("Battle Room", battlePanel.transform, Vector2.zero, Vector2.one, new Color(0.12f, 0.16f, 0.21f));
         roomBackgroundImage = room.GetComponent<Image>();
         CreateRect("Battle Room Shade", battlePanel.transform, Vector2.zero, Vector2.one, new Color(0.015f, 0.025f, 0.055f, 0.18f));
-        CreateRect("Arena Floor", battlePanel.transform, new Vector2(0f, 0f), new Vector2(1f, 0.32f), new Color(0.27f, 0.16f, 0.11f, 0.94f));
-        CreateRect("Arena Horizon", battlePanel.transform, new Vector2(0f, 0.315f), new Vector2(1f, 0.325f), new Color(0.8f, 0.58f, 0.34f, 0.75f));
         enemyListRoot = CreateRect("Enemy Formation", battlePanel.transform, Vector2.zero, Vector2.one, Color.clear).transform;
         partyStatusRoot = CreateRect("Party Status Strip", battlePanel.transform, new Vector2(0.46f, 0.018f), new Vector2(0.99f, 0.19f), Color.clear).transform;
 

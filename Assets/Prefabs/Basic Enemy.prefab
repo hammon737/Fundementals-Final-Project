@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 7291527769073510723}
   - component: {fileID: 4889956414057834679}
   - component: {fileID: 4514549180554295055}
+  - component: {fileID: 1500330693463522395}
+  - component: {fileID: 686629259792895541}
   m_Layer: 6
   m_Name: Basic Enemy
   m_TagString: Untagged
@@ -81,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6707113515720219177, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -107,7 +109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pathfinding
   enemyPath: {fileID: 11400000, guid: cf75940cda98d9145825d83e357b7973, type: 2}
-  enanimator: {fileID: 0}
+  animator: {fileID: 0}
 --- !u!95 &4514549180554295055
 Animator:
   serializedVersion: 7
@@ -130,3 +132,67 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!61 &1500330693463522395
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8501578699255671051}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.42, y: 0.7}
+    newSize: {x: 0.42, y: 0.7}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.42, y: 0.7}
+  m_EdgeRadius: 0
+--- !u!114 &686629259792895541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8501578699255671051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a48646e93f9f8945a41b3b2f2cd0fae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NormalBattleTrigger
+  battleSystem: {fileID: 0}
+  encounterEnemies:
+  - {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
+  battleRoomBackground: {fileID: 0}
+  battleMusic: {fileID: 0}
+  playerTag: Player
