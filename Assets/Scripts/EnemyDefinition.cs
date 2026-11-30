@@ -24,8 +24,8 @@ public sealed class EnemyDefinition : ScriptableObject
     public Sprite Artwork => artwork;
     public ItemDefinition[] PossibleDrops => possibleDrops ?? Array.Empty<ItemDefinition>();
 
-    public float getHP(int currentHP)
+    public float getHP()
     {
-        return Mathf.Clamp(currentHP, 0, MaxHP);
+        return MaxHP;
     }
 }
