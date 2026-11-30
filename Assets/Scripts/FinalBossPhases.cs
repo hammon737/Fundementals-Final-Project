@@ -2,18 +2,19 @@ using UnityEngine;
 
 public class FinalBossPhases : MonoBehaviour
 {
-    [SerializeField] EnemyDefinition boss;
+    [SerializeField] EnemyDefinition finalBoss;
+    private float health;
     Animator animator;
     
     void Start()
     {
         animator = GetComponent<Animator>();
-        health = boss.getHP();
+        health = finalBoss.getHP();
     }
 
     void Update()
     {
-        health = boss.getHP();
+        health = finalBoss.getHP();
         FindPhase();
     }
 
