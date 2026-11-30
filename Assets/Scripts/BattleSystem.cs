@@ -10,7 +10,7 @@ using TMPro;
 public class BattleSystem : MonoBehaviour
 {
     // Enemy HP is copied from its definition for each encounter, rather than stored on the shared asset.
-    private sealed class EnemyState
+    public sealed class EnemyState
     {
         public EnemyDefinition Definition;
         public int HP;
