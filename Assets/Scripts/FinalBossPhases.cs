@@ -41,7 +41,7 @@ public class FinalBossPhases : MonoBehaviour
             animator.SetBool("Phase3", true);
             animator.SetBool("Defeated", false);
         }
-        else if (health == 0)
+        else if (health <= 1)
         {
             animator.SetBool("Phase1", false);
             animator.SetBool("Phase2", false);
