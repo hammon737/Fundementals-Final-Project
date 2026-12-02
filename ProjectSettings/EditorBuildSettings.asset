@@ -21,14 +21,14 @@ EditorBuildSettings:
     path: Assets/Scenes/Level 3.unity
     guid: 06e4fd7a03f9b0f469a6f82561433462
   - enabled: 1
-    path: Assets/Scenes/Level 4.unity
-    guid: 8a784169cfa7fc64e85894b5d7cdd41c
-  - enabled: 1
     path: Assets/Scenes/Final Boss Encounter.unity
     guid: 938f4cf0d89d4c919ecfa9982dc2ee11
   - enabled: 1
     path: Assets/Scenes/Level 5.unity
     guid: 4a41cc21b4602a142900583cf90a395d
+  - enabled: 1
+    path: Assets/Scenes/Secret Boss.unity
+    guid: 8a784169cfa7fc64e85894b5d7cdd41c
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: a0d43dbe5c4c4f24fb054a3dbc84ab92

@@ -596,7 +596,7 @@ MonoBehaviour:
   dialogueSystem: {fileID: 23490152}
   dialogueSequence: {fileID: 11400000, guid: 03e327e2c6d2558498585d4a19405c4f, type: 2}
   playerTag: Player
-  startOnEnter: 0
+  startOnEnter: 1
   battleEnemies:
   - {fileID: 11400000, guid: a0d48d13709e4d7ebc3232dc7cb047be, type: 2}
 --- !u!61 &23490154
