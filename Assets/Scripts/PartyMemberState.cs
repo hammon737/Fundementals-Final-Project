@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 
 [Serializable]
+// Mutable HP, MP, level, experience, and character reference for one battle party slot.
 public sealed class PartyMemberState
 {
     // Mutable run-time progress for a character; base stats remain in CharacterDefinition.
@@ -57,6 +58,7 @@ public sealed class PartyMemberState
 }
 
 [Serializable]
+// A quantity-based inventory entry for one item definition.
 public sealed class InventoryStack
 {
     // One inventory entry groups identical item definitions into a single quantity.

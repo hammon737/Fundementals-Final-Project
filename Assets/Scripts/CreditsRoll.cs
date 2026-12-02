@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+// Builds and scrolls a runtime credits canvas, then returns to the title scene.
 public sealed class CreditsRoll : MonoBehaviour
 {
     [SerializeField, TextArea(8, 40)] private string creditsText =
@@ -11,10 +12,12 @@ public sealed class CreditsRoll : MonoBehaviour
     [SerializeField, Min(1f)] private float scrollSpeed = 45f;
     [SerializeField, Min(0f)] private float postRollPause = 2f;
     [SerializeField, Min(12f)] private float fontSize = 42f;
+    [SerializeField] private TMP_FontAsset creditsFont;
     [SerializeField] private string titleSceneName = "MainMenu";
 
     private IEnumerator Start()
     {
+        // Validate authored output before constructing UI.
         if (string.IsNullOrWhiteSpace(creditsText))
         {
             Debug.LogError("CreditsRoll needs credit text before the credits can play.", this);
@@ -69,7 +72,9 @@ public sealed class CreditsRoll : MonoBehaviour
         textRect.sizeDelta = new Vector2(0f, 100f);
 
         TextMeshProUGUI text = textObject.GetComponent<TextMeshProUGUI>();
-        text.font = TMP_Settings.defaultFontAsset;
+        text.font = creditsFont != null
+            ? creditsFont
+            : Resources.Load<TMP_FontAsset>("Fonts & Materials/FOT-NEWRODIN PRO EB SDF");
         if (text.font == null)
         {
             Debug.LogError("CreditsRoll could not find a default Text Mesh Pro font asset.", this);

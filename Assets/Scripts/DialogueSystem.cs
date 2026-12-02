@@ -5,11 +5,13 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+// Runtime dialogue presenter with typewriter text, portraits, and keyboard advancement.
 public class DialogueSystem : MonoBehaviour
 {
 	[Serializable]
 	public class DialogueLine
 	{
+		// Snapshot of all text and portrait data needed for one dialogue box line.
 		public string speaker;
 		[TextArea(2, 5)] public string text;
 		public Sprite portrait;
@@ -35,12 +37,16 @@ public class DialogueSystem : MonoBehaviour
 
 	GameObject dialoguePanel;
 	Text portraitPlaceholderText;
+	Font speakerFontBeforeOverride;
+	Font dialogueFontBeforeOverride;
+	Font advanceArrowFontBeforeOverride;
 	DialogueLine[] activeLines;
 	int lineIndex;
 	string fullDialogueLine;
 	int revealedCharacterCount;
 	float revealProgress;
 	bool isShowing;
+	bool hasDialogueFontOverride;
 
 	public bool IsShowing => isShowing;
 
@@ -53,6 +59,7 @@ public class DialogueSystem : MonoBehaviour
 		revealedCharacterCount = 0;
 		if (dialoguePanel != null)
 			dialoguePanel.SetActive(false);
+		RestoreDialogueFontOverride();
 	}
 
 	private void Awake()
@@ -84,7 +91,7 @@ public class DialogueSystem : MonoBehaviour
 	}
 
 	/// <summary>Starts a dialogue sequence and displays its first line.</summary>
-	public void StartDialogue(DialogueLine[] lines)
+	public void StartDialogue(DialogueLine[] lines, Font fontOverride = null)
 	{
 		if (lines == null || lines.Length == 0)
 			return;
@@ -93,6 +100,18 @@ public class DialogueSystem : MonoBehaviour
 			return;
 
 		BuildUIIfNeeded();
+		RestoreDialogueFontOverride();
+		if (fontOverride != null)
+		{
+			speakerFontBeforeOverride = speakerText.font;
+			dialogueFontBeforeOverride = dialogueText.font;
+			advanceArrowFontBeforeOverride = advanceArrow.font;
+			speakerText.font = fontOverride;
+			dialogueText.font = fontOverride;
+			advanceArrow.font = fontOverride;
+			hasDialogueFontOverride = true;
+		}
+
 		activeLines = lines;
 		lineIndex = 0;
 		isShowing = true;
@@ -119,10 +138,22 @@ public class DialogueSystem : MonoBehaviour
 			isShowing = false;
 			dialoguePanel.SetActive(false);
 			activeLines = null;
+			RestoreDialogueFontOverride();
 			return;
 		}
 
 		ShowCurrentLine();
+	}
+
+	private void RestoreDialogueFontOverride()
+	{
+		if (!hasDialogueFontOverride)
+			return;
+
+		speakerText.font = speakerFontBeforeOverride;
+		dialogueText.font = dialogueFontBeforeOverride;
+		advanceArrow.font = advanceArrowFontBeforeOverride;
+		hasDialogueFontOverride = false;
 	}
 
 	private void ShowCurrentLine()

@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+// Shows a keyboard-driven, typewritten story recap before loading the next scene.
 public class StoryRecap : MonoBehaviour
 {
     // These recap beats and the destination scene can be edited per scene in the Inspector.
@@ -15,6 +16,7 @@ public class StoryRecap : MonoBehaviour
         "But the cavern is full of traps, and time is running out."
     };
     [SerializeField] private DialogueSequence openingSequence;
+    [SerializeField] private TMP_FontAsset introCutsceneFont;
     [SerializeField] private string nextSceneName = "Level 1";
     [SerializeField, Min(1f)] private float charactersPerSecond = 35f;
     [SerializeField, Min(0f)] private float arrowBobHeight = 8f;
@@ -131,7 +133,7 @@ public class StoryRecap : MonoBehaviour
         textRect.offsetMax = Vector2.zero;
 
         dialogueText = textObject.GetComponent<TextMeshProUGUI>();
-        dialogueText.font = TMP_Settings.defaultFontAsset;
+        dialogueText.font = introCutsceneFont != null ? introCutsceneFont : TMP_Settings.defaultFontAsset;
         if (dialogueText.font == null)
         {
             Debug.LogError("Story Recap could not find a default TextMesh Pro font asset.", this);

@@ -10,15 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eb878d8f0b8aa014f996dc7bb02749fc, type: 3}
-  m_Name: TestEnemy2 4
+  m_Name: Tentacles (Blue)
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
-  displayName: Spider
-  maxHP: 3000
+  displayName: Tentacles (Blue)
+  maxHP: 4100
   attack: 850
   defense: 250
   experienceReward: 10
   goldReward: 7
-  artwork: {fileID: -4424639891517422229, guid: d370771b3c67ee74399817ee649482a5, type: 3}
+  artworkObject: {fileID: 197600444232716350, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+  artwork: {fileID: -3673048180894823992, guid: 23cbcb2c6c4141e4b9385a973dcf3d52, type: 3}
+  battleSpriteScale: 1
+  battleAnimatorController: {fileID: 9100000, guid: bdd22db50d4a1c9439abafda450f9c24, type: 2}
   enemySkillUseChance: 0.5
   skills:
   - {fileID: 11400000, guid: c3bac81c58f741a9a2aa2b25ee954855, type: 2}

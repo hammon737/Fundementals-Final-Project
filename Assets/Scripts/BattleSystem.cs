@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 
+// Owns battle state, turn resolution, runtime combat UI, transitions, and rewards.
 public class BattleSystem : MonoBehaviour
 {
     // Enemy HP is copied from its definition for each encounter, rather than stored on the shared asset.
@@ -19,6 +20,7 @@ public class BattleSystem : MonoBehaviour
 
     private sealed class EnemyUI
     {
+        // Runtime enemy stage and health-bar controls for one encounter slot.
         public GameObject root;
         public Image battleSprite;
         public RectTransform battleSpriteRoot;
@@ -34,6 +36,7 @@ public class BattleSystem : MonoBehaviour
 
     private sealed class PartyMemberUI
     {
+        // Runtime status card and on-stage sprite controls for one party member.
         public GameObject root;
         public Image background;
         public Outline outline;
@@ -663,6 +666,7 @@ public class BattleSystem : MonoBehaviour
 
     private bool CanAct()
     {
+        // Lock all commands while the encounter is starting, resolving, or closing.
         return isBattleActive && !isResolvingTurn && !isTransitioning;
     }
 
@@ -677,6 +681,7 @@ public class BattleSystem : MonoBehaviour
 
     private PartyMemberState GetCurrentLivingMember()
     {
+        // Resolve the acting member from the circular party index.
         for (int i = 0; i < gameState.Party.Count; i++)
         {
             int index = (currentMemberIndex + i) % gameState.Party.Count;
@@ -743,12 +748,14 @@ public class BattleSystem : MonoBehaviour
 
     private RectTransform GetPartyActor(PartyMemberState member)
     {
+        // Map battle-state party members to their runtime stage transforms.
         int index = FindPartyMemberIndex(member);
         return index >= 0 && index < partyRows.Count ? partyRows[index].battleSpriteRoot : null;
     }
 
     private RectTransform GetEnemyActor(EnemyState enemy)
     {
+        // Map mutable enemy records to their runtime stage transforms.
         int index = enemies.IndexOf(enemy);
         return index >= 0 && index < enemyRows.Count ? enemyRows[index].battleSpriteRoot : null;
     }
@@ -779,6 +786,7 @@ public class BattleSystem : MonoBehaviour
 
     private IEnumerator IdleActorMotion(RectTransform actor)
     {
+        // Add a subtle unscaled breathing pulse while a battler remains active.
         if (actor == null) yield break;
         Vector3 baseScale = actor.localScale;
         float phase = Random.Range(0f, Mathf.PI * 2f);
@@ -792,6 +800,7 @@ public class BattleSystem : MonoBehaviour
 
     private IEnumerator AnimateAttack(RectTransform attacker, RectTransform target, bool skill)
     {
+        // Play a brief lunge and hit shake using unscaled UI animation time.
         if (attacker == null)
             yield break;
 
@@ -935,6 +944,7 @@ public class BattleSystem : MonoBehaviour
 
     private string GetEncounterOpeningMessage()
     {
+        // Special encounters override the ordinary opening banner.
         foreach (EnemyState enemy in enemies)
         {
             if (enemy.Definition != null && enemy.Definition.DisplayName == "Sephiroth")

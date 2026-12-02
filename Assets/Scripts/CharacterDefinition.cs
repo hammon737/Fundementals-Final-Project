@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Parallax/Character")]
+// Stores immutable character presentation and base battle stats.
 public sealed class CharacterDefinition : ScriptableObject
 {
     // Shared character data; battle-specific health and experience live in PartyMemberState.

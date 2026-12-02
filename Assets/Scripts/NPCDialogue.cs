@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Collider2D))]
+// Handles NPC dialogue, optional follow-up battles, and player movement locking.
 public class NPCDialogue : MonoBehaviour
 {
     [SerializeField] DialogueSystem dialogueSystem;

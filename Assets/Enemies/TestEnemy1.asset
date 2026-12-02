@@ -18,7 +18,10 @@ MonoBehaviour:
   defense: 300
   experienceReward: 25
   goldReward: 10
-  artwork: {fileID: -4424639891517422229, guid: d370771b3c67ee74399817ee649482a5, type: 3}
+  artworkObject: {fileID: 0}
+  artwork: {fileID: 7865453000056911496, guid: 23cbcb2c6c4141e4b9385a973dcf3d52, type: 3}
+  battleSpriteScale: 1
+  battleAnimatorController: {fileID: 0}
   enemySkillUseChance: 0.45
   skills:
   - {fileID: 11400000, guid: 77ff10c158404dd7b267e6b2ada5919c, type: 2}

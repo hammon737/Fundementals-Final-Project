@@ -17,17 +17,18 @@ MonoBehaviour:
     text: It's over... The Malevolence is gone.
     portrait: {fileID: 0}
   - speaker: Maya
-    text: The darkness is lifting. We really did it.
+    text: The darkness is lifting. We really did it!
     portrait: {fileID: 0}
   - speaker: Kiri
-    text: Everyone back home can live without fear now.
+    text: W-WE WOOOOOON!
     portrait: {fileID: 0}
   - speaker: Rio
-    text: Then let's get out of here. I owe myself a very long nap.
+    text: Let's get the hell outta here already...! I need a naaaaap...
     portrait: {fileID: 0}
   - speaker: Benevolent One
-    text: You faced the end of the road and chose hope. The future belongs to you now.
+    text: The future is yours now. Congratulations, all of you... I give you all
+      my utmost thanks.
     portrait: {fileID: 0}
   - speaker: Ren
-    text: Then let's go home. Together.
+    text: ...Right. Thank you for everything, sir.
     portrait: {fileID: 0}

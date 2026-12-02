@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Synchronizes the final boss Animator's phase booleans with its remaining health.
 public class FinalBossPhases : MonoBehaviour
 {
     [SerializeField] EnemyDefinition finalBoss;
@@ -33,6 +34,7 @@ public class FinalBossPhases : MonoBehaviour
 
     void FindPhase()
     {
+        // Require the Animator before selecting one mutually exclusive phase state.
         if (animator == null)
             animator = GetComponent<Animator>();
         if (animator == null)
@@ -44,6 +46,7 @@ public class FinalBossPhases : MonoBehaviour
 
         if (health >= 14000)
         {
+            // First phase: full health above the 14,000 threshold.
             animator.SetBool("Phase1", true);
             animator.SetBool("Phase2", false);
             animator.SetBool("Phase3", false);

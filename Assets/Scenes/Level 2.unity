@@ -9024,15 +9024,15 @@ PrefabInstance:
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 1107627d3fbc57d4692a39afd46f127b, type: 2}
+      objectReference: {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[3]'
       value: 
-      objectReference: {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: 2398511209733606964, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: m_LocalPosition.x
       value: 23.3
@@ -25699,11 +25699,11 @@ PrefabInstance:
     - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
       propertyPath: 'encounterEnemies.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
+      objectReference: {fileID: 11400000, guid: 44111c3ccd7b3fd4ea1606ed2ae6bab3, type: 2}
     - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
       propertyPath: 'encounterEnemies.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+      objectReference: {fileID: 11400000, guid: 44111c3ccd7b3fd4ea1606ed2ae6bab3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25980,11 +25980,11 @@ PrefabInstance:
     - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
       propertyPath: 'encounterEnemies.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
+      objectReference: {fileID: 11400000, guid: 44111c3ccd7b3fd4ea1606ed2ae6bab3, type: 2}
     - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
       propertyPath: 'encounterEnemies.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+      objectReference: {fileID: 11400000, guid: 44111c3ccd7b3fd4ea1606ed2ae6bab3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -99519,19 +99519,19 @@ PrefabInstance:
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[3]'
       value: 
-      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: 2398511209733606964, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14.73724
@@ -100087,11 +100087,11 @@ PrefabInstance:
     - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
       propertyPath: 'encounterEnemies.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
+      objectReference: {fileID: 11400000, guid: 44111c3ccd7b3fd4ea1606ed2ae6bab3, type: 2}
     - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
       propertyPath: 'encounterEnemies.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: fe7cbf176400db94e85dd0214dd807de, type: 2}
+      objectReference: {fileID: 11400000, guid: 44111c3ccd7b3fd4ea1606ed2ae6bab3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

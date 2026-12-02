@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Persistent run state for party members, inventory, gold, and experience.
 public class GameState : MonoBehaviour
 {
     public static GameState Instance { get; private set; }

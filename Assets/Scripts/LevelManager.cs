@@ -3,9 +3,31 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 
+// Centralized scene-transition entry points for menu and game-over buttons.
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] float sceneLoadDelay = 2f;
+    private static string retrySceneName;
+
+    private static readonly string[] StorySequence =
+    {
+        "Level 1",
+        "Level 2",
+        "Level 3"
+    };
+
+    private void Awake()
+    {
+        string activeScene = SceneManager.GetActiveScene().name;
+        for (int i = 0; i < StorySequence.Length; i++)
+        {
+            if (StorySequence[i] == activeScene)
+            {
+                retrySceneName = activeScene;
+                break;
+            }
+        }
+    }
 
     public void LoadGame()
     {
@@ -21,8 +43,36 @@ public class LevelManager : MonoBehaviour
 
     public void LoadGameOver()
     {
-        StartCoroutine(WaitAndLoad("GameOver", 2f));
         StartCoroutine(WaitAndLoad("GameOver", sceneLoadDelay));
+    }
+
+    public void LoadNextLevel()
+    {
+        string nextScene = GetNextScene(SceneManager.GetActiveScene().name);
+        if (string.IsNullOrWhiteSpace(nextScene))
+        {
+            Debug.LogError("No next story scene is configured after " + SceneManager.GetActiveScene().name + ".", this);
+            return;
+        }
+
+        SceneManager.LoadScene(nextScene);
+    }
+
+    public static string GetNextScene(string sceneName)
+    {
+        if (sceneName == "Level 4")
+            return "Level 5";
+
+        if (sceneName == "Level 3")
+            return "Final Boss Encounter";
+
+        for (int i = 0; i < StorySequence.Length - 1; i++)
+        {
+            if (StorySequence[i] == sceneName)
+                return StorySequence[i + 1];
+        }
+
+        return null;
     }
 
     public void ReturnToMain()
@@ -43,8 +93,13 @@ public class LevelManager : MonoBehaviour
 
     public void RestartGameOnLoss()
     {
-        // Use the scene immediately before the current one in Build Settings as the retry target.
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
+        if (string.IsNullOrWhiteSpace(retrySceneName))
+        {
+            Debug.LogError("No gameplay scene is available to retry.", this);
+            return;
+        }
+
+        SceneManager.LoadScene(retrySceneName);
     }
 
     IEnumerator WaitAndLoad(string sceneName, float delay)

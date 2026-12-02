@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+// Plays one UI hover effect through the attached AudioSource.
 public class HoverSounds : MonoBehaviour, IPointerEnterHandler
 {
     [SerializeField] AudioSource audioSource;

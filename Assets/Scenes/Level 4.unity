@@ -238898,6 +238898,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1671324067}
     - target: {fileID: 5969790566618578946, guid: 693b109cfe3e4d3498e559ff194b785f, type: 3}
+      propertyPath: sceneAfterVictory
+      value: Level 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5969790566618578946, guid: 693b109cfe3e4d3498e559ff194b785f, type: 3}
       propertyPath: oneWingedAngel
       value: 
       objectReference: {fileID: 570421204}

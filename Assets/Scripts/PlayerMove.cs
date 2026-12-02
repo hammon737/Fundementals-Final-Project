@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
+// Converts the PlayerInput movement vector into Rigidbody2D motion and walk animation.
 public class PlayerMove : MonoBehaviour
 {
     [Header("Movement Settings")]

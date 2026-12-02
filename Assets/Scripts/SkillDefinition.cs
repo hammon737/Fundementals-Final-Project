@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Parallax/Skill")]
+// Stores reusable party and enemy skill behavior and targeting metadata.
 public sealed class SkillDefinition : ScriptableObject
 {
     // Shared ability data used by both party spell menus and enemy turns.

@@ -10,15 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eb878d8f0b8aa014f996dc7bb02749fc, type: 3}
-  m_Name: TestEnemy2 6
+  m_Name: Spider2
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
   displayName: Spider
-  maxHP: 3000
+  maxHP: 2500
   attack: 850
   defense: 250
   experienceReward: 10
   goldReward: 7
-  artwork: {fileID: -4424639891517422229, guid: d370771b3c67ee74399817ee649482a5, type: 3}
+  artworkObject: {fileID: 0}
+  artwork: {fileID: 1431672962028492348, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  battleSpriteScale: 1
+  battleAnimatorController: {fileID: 0}
   enemySkillUseChance: 0.5
   skills:
   - {fileID: 11400000, guid: c3bac81c58f741a9a2aa2b25ee954855, type: 2}

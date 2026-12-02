@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Keeps one persistent manager and provides shared UI and effect sound helpers.
 public class AudioManager : MonoBehaviour
 {
     [Header("Hover Sounds")]

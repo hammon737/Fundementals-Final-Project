@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Moves an enemy along a configured waypoint loop and updates direction animation.
 public class Pathfinding : MonoBehaviour
 {
     [SerializeField] EnemyPathSO enemyPath;
@@ -10,6 +11,7 @@ public class Pathfinding : MonoBehaviour
 
     private void Start()
     {
+        // Cache the patrol route and place this object at the first waypoint.
         waypoints = enemyPath.GetWaypoints();
         transform.position = enemyPath.GetStartingWaypoint().position;
         animator = GetComponent<Animator>();
@@ -24,6 +26,7 @@ public class Pathfinding : MonoBehaviour
 
     void FollowPath()
     {
+        // Advance toward one waypoint at a speed-independent time step, then loop at the end.
         if (waypointIndex < waypoints.Length)
         {
             Vector3 targetPosition = waypoints[waypointIndex].position;
@@ -44,6 +47,7 @@ public class Pathfinding : MonoBehaviour
 
     void UpdateAnimation()
     {
+        // Compare frame-to-frame movement to choose a cardinal walking direction.
         Vector3 movement = transform.position - currentPos;
 
         if (Mathf.Abs(movement.x) == Mathf.Abs(movement.y))

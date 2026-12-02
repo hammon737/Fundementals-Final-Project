@@ -13,6 +13,7 @@ public sealed class BattleTrigger : MonoBehaviour
     [SerializeField] private AudioSource oneWingedAngel;
     [SerializeField] private DialogueSystem dialogueSystem;
     [SerializeField] private DialogueSequence dialogueAfterVictory;
+    [SerializeField] private Font victoryDialogueFont;
     [SerializeField] private bool destroyAfterVictoryDialogue;
     [SerializeField] private bool destroyBeforeVictoryDialogue;
     [SerializeField] private string sceneAfterVictory;
@@ -86,7 +87,24 @@ public sealed class BattleTrigger : MonoBehaviour
         if (dialogueAfterVictory != null)
             battleSystem.StartCoroutine(PlayPostVictorySequence());
         else
+            battleSystem.StartCoroutine(LoadPostVictoryScene());
+    }
+
+    private IEnumerator LoadPostVictoryScene()
+    {
+        string destinationScene = sceneAfterVictory;
+        if (string.IsNullOrWhiteSpace(destinationScene))
+            destinationScene = LevelManager.GetNextScene(SceneManager.GetActiveScene().name);
+
+        if (!string.IsNullOrWhiteSpace(destinationScene))
+        {
+            yield return FadeToBlack(fadeToBlackDuration);
             Destroy(gameObject);
+            SceneManager.LoadScene(destinationScene);
+            yield break;
+        }
+
+        Destroy(gameObject);
     }
 
     private IEnumerator PlayPostVictorySequence()
@@ -112,7 +130,7 @@ public sealed class BattleTrigger : MonoBehaviour
         if (playerMovement != null)
             playerMovement.SetMovementPaused(true);
 
-        activeDialogueSystem.StartDialogue(victoryDialogue.ToDialogueLines());
+        activeDialogueSystem.StartDialogue(victoryDialogue.ToDialogueLines(), victoryDialogueFont);
         if (!activeDialogueSystem.IsShowing)
         {
             Debug.LogError("BattleTrigger could not start the post-victory dialogue.", battleSystem);
@@ -131,6 +149,14 @@ public sealed class BattleTrigger : MonoBehaviour
         if (destroyAfterDialogue || !destroyBeforeDialogue)
             Destroy(triggerObject);
 
+        if (!string.IsNullOrWhiteSpace(destinationScene))
+        {
+            yield return FadeToBlack(fadeDuration);
+            SceneManager.LoadScene(destinationScene);
+            yield break;
+        }
+
+        destinationScene = LevelManager.GetNextScene(SceneManager.GetActiveScene().name);
         if (!string.IsNullOrWhiteSpace(destinationScene))
         {
             yield return FadeToBlack(fadeDuration);

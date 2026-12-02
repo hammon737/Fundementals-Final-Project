@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Parallax/Item")]
+// Stores reusable item category, effect, and effect-strength data.
 public sealed class ItemDefinition : ScriptableObject
 {
     // Reusable item data; inventory quantities are tracked separately in GameState.
