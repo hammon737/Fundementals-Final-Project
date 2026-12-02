@@ -4941,7 +4941,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2853854930436106508, guid: c5ba2eb4216474548943d35068bef283, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 48.38662
+      value: 44.99
       objectReference: {fileID: 0}
     - target: {fileID: 2853854930436106508, guid: c5ba2eb4216474548943d35068bef283, type: 3}
       propertyPath: m_LocalPosition.y
@@ -88536,7 +88536,7 @@ MonoBehaviour:
   dialogueSystem: {fileID: 1506028703}
   dialogueSequence: {fileID: 11400000, guid: 2a99aa6a158f8e64d99f4e3f964d22f0, type: 2}
   playerTag: Player
-  startOnEnter: 0
+  startOnEnter: 1
   battleEnemies:
   - {fileID: 11400000, guid: a0d48d13709e4d7ebc3232dc7cb047be, type: 2}
 --- !u!61 &2104984667
