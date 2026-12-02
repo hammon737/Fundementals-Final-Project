@@ -56,3 +56,16 @@ MonoBehaviour:
   - speaker: ???
     text: You make a mistake...
     portrait: {fileID: 0}
+  - speaker: ???
+    text: You mistake my warning for a threat. I am trying to keep you from choosing
+      a road with no return.
+    portrait: {fileID: 0}
+  - speaker: Ren
+    text: Then stop standing in our way and let us choose for ourselves.
+    portrait: {fileID: 0}
+  - speaker: Kiri
+    text: We know the risk. We are still going forward.
+    portrait: {fileID: 0}
+  - speaker: ???
+    text: Then show me that your hope is more than a story you tell yourselves.
+    portrait: {fileID: 0}

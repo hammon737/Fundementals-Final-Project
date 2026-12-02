@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Meteor Strike
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
   displayName: Meteor Strike
-  mpCost: 300
+  mpCost: 80
   effect: 1
-  power: 500
+  power: 1500

@@ -192,9 +192,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NormalBattleTrigger
   battleSystem: {fileID: 0}
   encounterEnemies:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
   battleRoomBackground: {fileID: 0}
   battleMusic: {fileID: 0}
   playerTag: Player

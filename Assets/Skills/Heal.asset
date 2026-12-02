@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Heal
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
   displayName: Heal
-  mpCost: 10
+  mpCost: 5
   effect: 0
-  power: 200
+  power: 600

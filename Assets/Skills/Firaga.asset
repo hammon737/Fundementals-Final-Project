@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Firaga
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
   displayName: Firaga
-  mpCost: 300
+  mpCost: 80
   effect: 1
-  power: 350
+  power: 1050

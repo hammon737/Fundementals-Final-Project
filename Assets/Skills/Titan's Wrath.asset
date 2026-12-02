@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Titan's Wrath
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
   displayName: Titan's Wrath
-  mpCost: 450
+  mpCost: 120
   effect: 1
-  power: 700
+  power: 2100

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Thundara
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
   displayName: Thundara
-  mpCost: 150
+  mpCost: 40
   effect: 1
-  power: 250
+  power: 750

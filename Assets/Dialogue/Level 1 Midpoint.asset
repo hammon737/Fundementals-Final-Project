@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b150d71335989a41acd6479095b721b, type: 3}
+  m_Name: Level 1 Midpoint
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  entries:
+  - speaker: Rio
+    text: We've been walking for so loooooong... can't we take a break!
+    portrait: {fileID: 0}
+  - speaker: Kiri
+    text: Rio! W-We can't now... seriously- too many people are counting on us!
+    portrait: {fileID: 0}
+  - speaker: Ren
+    text: Yeah... plus, this place is sprawling with the Malevolence's cronies. We
+      can't just- sit down and relax!
+    portrait: {fileID: 0}
+  - speaker: Maya
+    text: ...Unfortunately.
+    portrait: {fileID: 0}
+  - speaker: Benevolent One
+    text: Catch your breath as much as you can while we move forward... we don't
+      have much walking left to do anyway.
+    portrait: {fileID: 0}

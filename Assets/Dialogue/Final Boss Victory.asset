@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b150d71335989a41acd6479095b721b, type: 3}
+  m_Name: Final Boss Victory
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  entries:
+  - speaker: Ren
+    text: It's over... The Malevolence is gone.
+    portrait: {fileID: 0}
+  - speaker: Maya
+    text: The darkness is lifting. We really did it.
+    portrait: {fileID: 0}
+  - speaker: Kiri
+    text: Everyone back home can live without fear now.
+    portrait: {fileID: 0}
+  - speaker: Rio
+    text: Then let's get out of here. I owe myself a very long nap.
+    portrait: {fileID: 0}
+  - speaker: Benevolent One
+    text: You faced the end of the road and chose hope. The future belongs to you now.
+    portrait: {fileID: 0}
+  - speaker: Ren
+    text: Then let's go home. Together.
+    portrait: {fileID: 0}

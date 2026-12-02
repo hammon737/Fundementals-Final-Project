@@ -13,12 +13,21 @@ MonoBehaviour:
   m_Name: Sephiroth
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
   displayName: Sephiroth
-  maxHP: 15000
-  attack: 1250
+  maxHP: 15500
+  attack: 1300
   defense: 250
   experienceReward: 100000
   goldReward: 20000
+  artworkObject: {fileID: 734954006449333758, guid: 693b109cfe3e4d3498e559ff194b785f, type: 3}
   artwork: {fileID: -7649268189109072800, guid: aa1cea2de86ca0a4aa9fbbf0b136bc5b, type: 3}
+  battleSpriteScale: 3.79
+  battleAnimatorController: {fileID: 9100000, guid: c66c2fdd23decc142b9cbf9f644c80ba, type: 2}
+  enemySkillUseChance: 0.63
+  skills:
+  - {fileID: 11400000, guid: 7adfe655ab64462db5baba96e5d218ad, type: 2}
+  - {fileID: 11400000, guid: 7812c9d26c7047058eaf0ccbd0171a49, type: 2}
+  - {fileID: 11400000, guid: 135af0b9fe3f4180afbc37b275ca56ba, type: 2}
+  - {fileID: 11400000, guid: 0bb5197355c34b38bd7796aa4dadafac, type: 2}
   possibleDrops:
   - {fileID: 11400000, guid: 6d80c30264804d45af06ea625c90e20a, type: 2}
   - {fileID: 11400000, guid: cace7e4006d0405abc1832325092d8e8, type: 2}

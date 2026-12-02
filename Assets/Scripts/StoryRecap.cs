@@ -14,6 +14,7 @@ public class StoryRecap : MonoBehaviour
         "Deep within a cavern, the party searches for a mysterious man whose magic may lead them to the Malevolence.",
         "But the cavern is full of traps, and time is running out."
     };
+    [SerializeField] private DialogueSequence openingSequence;
     [SerializeField] private string nextSceneName = "Level 1";
     [SerializeField, Min(1f)] private float charactersPerSecond = 35f;
     [SerializeField, Min(0f)] private float arrowBobHeight = 8f;
@@ -22,6 +23,8 @@ public class StoryRecap : MonoBehaviour
     private TextMeshProUGUI dialogueText;
     private RectTransform continueArrow;
     private Vector2 arrowStartPosition;
+    private string[] activeLines;
+    private string activeDestination;
     private int currentLine;
     private int lineCharacterCount;
     private float revealProgress;
@@ -30,7 +33,22 @@ public class StoryRecap : MonoBehaviour
 
     private void Start()
     {
-        if (recapLines == null || recapLines.Length == 0)
+        activeLines = recapLines;
+        activeDestination = nextSceneName;
+        if (openingSequence != null)
+        {
+            DialogueEntry[] entries = openingSequence.Entries;
+            activeLines = new string[entries.Length];
+            for (int i = 0; i < entries.Length; i++)
+            {
+                DialogueEntry entry = entries[i];
+                string speaker = entry != null ? entry.Speaker : string.Empty;
+                string text = entry != null ? entry.Text : string.Empty;
+                activeLines[i] = string.IsNullOrWhiteSpace(speaker) ? text : speaker + ": " + text;
+            }
+        }
+
+        if (activeLines == null || activeLines.Length == 0)
         {
             Debug.LogError("Story Recap needs at least one recap line.", this);
             enabled = false;
@@ -151,7 +169,7 @@ public class StoryRecap : MonoBehaviour
     {
         // TMP's visible-character limit provides the typewriter effect without editing the text.
         currentLine = lineIndex;
-        dialogueText.text = recapLines[currentLine] ?? string.Empty;
+        dialogueText.text = activeLines[currentLine] ?? string.Empty;
         dialogueText.maxVisibleCharacters = 0;
         dialogueText.ForceMeshUpdate();
         lineCharacterCount = dialogueText.textInfo.characterCount;
@@ -174,19 +192,20 @@ public class StoryRecap : MonoBehaviour
     {
         // The final confirmation exits to the configured scene instead of wrapping to line one.
         int nextLineIndex = currentLine + 1;
-        if (nextLineIndex < recapLines.Length)
+        if (nextLineIndex < activeLines.Length)
         {
             continueArrow.gameObject.SetActive(false);
             ShowLine(nextLineIndex);
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(nextSceneName))
+        if (string.IsNullOrWhiteSpace(activeDestination))
         {
             Debug.LogError("Set Story Recap's next scene name before advancing past the final line.", this);
             return;
         }
 
-        SceneManager.LoadScene(nextSceneName);
+        SceneManager.LoadScene(activeDestination);
     }
+
 }

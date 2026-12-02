@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b150d71335989a41acd6479095b721b, type: 3}
+  m_Name: Level 3 Midpoint
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  entries:
+  - speaker: Maya
+    text: These marks are recent. Whatever passed through here was moving toward
+      the same source of power we're following...
+    portrait: {fileID: 0}
+  - speaker: Rio
+    text: ...He's probably here already, yeah? Jeez, ??? is fast.
+    portrait: {fileID: 0}
+  - speaker: Kiri
+    text: W-We need to reach him, now! We find him, we find the Malevolence.
+    portrait: {fileID: 0}
+  - speaker: Ren
+    text: Then, we can finally-
+    portrait: {fileID: 0}
+  - speaker: Benevolent One
+    text: ...You're close. Don't falter now - as long as we can make it through these
+      next few minutes... we can secure humanity's future!
+    portrait: {fileID: 0}

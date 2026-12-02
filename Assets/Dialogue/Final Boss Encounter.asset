@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b150d71335989a41acd6479095b721b, type: 3}
+  m_Name: Final Boss Encounter
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  entries:
+  - speaker: Ren
+    text: So... you're the Malevolence
+    portrait: {fileID: 0}
+  - speaker: Malevolence
+    text: YOU HAVE REACHED ME AT LAST, ONE OF EVOLUTION.
+    portrait: {fileID: 0}
+  - speaker: Maya
+    text: ...Ren. Everyone. Steel yourselves! This is where our battle ends!
+    portrait: {fileID: 0}
+  - speaker: Malevolence
+    text: I CAN SENSE YOUR FEAR. LOSE YOURSELVES IN THE INFINITE DARKNESS, RELIEVE
+      YOURSELVES OF YOUR PAIN.
+    portrait: {fileID: 0}
+  - speaker: Kiri
+    text: ...N-No! We shall not falter now!
+    portrait: {fileID: 0}
+  - speaker: Rio
+    text: We've come way too far just to turn tail on your ass!
+    portrait: {fileID: 0}
+  - speaker: Malevolence
+    text: ...THEN BRING YOUR RESOLVE.
+    portrait: {fileID: 0}
+  - speaker: Benevolent One
+    text: Alright... I've given you everything I could. FINISH THIS FOR GOOD!
+    portrait: {fileID: 0}
+  - speaker: Ren
+    text: ...RIGHT!
+    portrait: {fileID: 0}

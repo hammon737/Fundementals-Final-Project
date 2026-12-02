@@ -127,7 +127,7 @@ TextureImporter:
         serializedVersion: 2
         x: 5
         y: 81
-        width: 118
+        width: 117
         height: 66
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -147,7 +147,7 @@ TextureImporter:
       name: 207001007_idle_1
       rect:
         serializedVersion: 2
-        x: 134
+        x: 133
         y: 81
         width: 117
         height: 66
@@ -169,9 +169,9 @@ TextureImporter:
       name: 207001007_idle_2
       rect:
         serializedVersion: 2
-        x: 262
+        x: 261
         y: 81
-        width: 117
+        width: 118
         height: 66
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -191,7 +191,7 @@ TextureImporter:
       name: 207001007_idle_3
       rect:
         serializedVersion: 2
-        x: 5
+        x: 261
         y: 5
         width: 118
         height: 66
@@ -223,7 +223,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":60.0,"y":34.0},"gridSpriteOffset":{"x":2.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       207001007_idle_0: 7131297952106836895
       207001007_idle_1: 1117130342445182868

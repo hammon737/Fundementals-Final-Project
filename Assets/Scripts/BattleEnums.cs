@@ -3,7 +3,11 @@ public enum SkillEffect
 {
     HealParty,
     DamageEnemy,
-    BoostStats
+    BoostStats,
+    DamageParty,
+    DamageAllParty,
+    HealSelf,
+    SetAllPartyHPToOne
 }
 
 // Broad inventory grouping used to decide how an item can be used.

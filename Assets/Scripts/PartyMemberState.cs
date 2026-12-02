@@ -47,6 +47,13 @@ public sealed class PartyMemberState
         get => Mathf.Clamp(currentMP, 0, MaxMP);
         set => currentMP = Mathf.Clamp(value, 0, MaxMP);
     }
+
+    public int TakeDamage(int damage)
+    {
+        int applied = Mathf.Clamp(Mathf.Max(0, damage), 0, CurrentHP);
+        CurrentHP -= applied;
+        return applied;
+    }
 }
 
 [Serializable]

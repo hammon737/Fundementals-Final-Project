@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b150d71335989a41acd6479095b721b, type: 3}
+  m_Name: After Sephiroth
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  entries:
+  - speaker: Sephiroth
+    text: ...Hmph. You have shown me more than enough.
+    portrait: {fileID: 0}
+  - speaker: Ren
+    text: ...He's- leaving.
+    portrait: {fileID: 0}
+  - speaker: Rio
+    text: Then why the hell does the air still feel like this...!?
+    portrait: {fileID: 0}
+  - speaker: Maya
+    text: His presence faded, but the distortion did not. It is pulling us deeper
+      into the cavern.
+    portrait: {fileID: 0}
+  - speaker: Benevolent One
+    text: The path he walked and the path you follow converge at the same place.
+    portrait: {fileID: 0}
+  - speaker: Ren
+    text: ...The Malevolence brought him here.
+    portrait: {fileID: 0}
+  - speaker: Benevolent One
+    text: Exactly...
+    portrait: {fileID: 0}
+  - speaker: Kiri
+    text: Then how about we fix this... for good?
+    portrait: {fileID: 0}
+  - speaker: Rio
+    text: That's the plan!
+    portrait: {fileID: 0}
+  - speaker: Ren
+    text: One more step...
+    portrait: {fileID: 0}

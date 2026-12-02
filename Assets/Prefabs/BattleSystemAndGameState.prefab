@@ -48,9 +48,10 @@ MonoBehaviour:
   gameState: {fileID: 1484741635108800255}
   actionDelay: 0.6
   transitionDuration: 0.8
-  defaultBattleRoomBackground: {fileID: 0}
+  transitionZoomScale: 1.12
+  defaultBattleRoomBackground: {fileID: -769586693843036341, guid: 6f64abdee9550764f9c9d7443222fd57, type: 3}
   battleOptionsFont: {fileID: 11400000, guid: 98501594b152f95489e9e2f1a4dcab73, type: 2}
-  statusFont: {fileID: 11400000, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
+  statusFont: {fileID: 11400000, guid: 98501594b152f95489e9e2f1a4dcab73, type: 2}
 --- !u!114 &1484741635108800255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65,6 +66,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameState
   partyMembers:
   - {fileID: 11400000, guid: 700559a082a0d20429821d0cd6a9d5ca, type: 2}
+  - {fileID: 11400000, guid: 86d5b1678b8543748b966f9605d74ccd, type: 2}
+  - {fileID: 11400000, guid: 29b6415e8b3b86e42839213c1ce4ea9f, type: 2}
+  - {fileID: 11400000, guid: 9b7860c4d0075454dae6fff518403de9, type: 2}
   startingGold: 100
   startingItems: []
   startingItemQuantity: 3
@@ -74,5 +78,20 @@ MonoBehaviour:
     experience: 3599
     currentHP: 5605
     currentMP: 1200
+  - character: {fileID: 11400000, guid: 86d5b1678b8543748b966f9605d74ccd, type: 2}
+    level: 50
+    experience: 3599
+    currentHP: 5605
+    currentMP: 1800
+  - character: {fileID: 11400000, guid: 29b6415e8b3b86e42839213c1ce4ea9f, type: 2}
+    level: 50
+    experience: 3599
+    currentHP: 5605
+    currentMP: 1000
+  - character: {fileID: 11400000, guid: 9b7860c4d0075454dae6fff518403de9, type: 2}
+    level: 50
+    experience: 3599
+    currentHP: 6040
+    currentMP: 650
   inventory: []
   gold: 0

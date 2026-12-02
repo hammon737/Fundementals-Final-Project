@@ -15,4 +15,4 @@ MonoBehaviour:
   displayName: Blizzard
   mpCost: 100
   effect: 1
-  power: 200
+  power: 600

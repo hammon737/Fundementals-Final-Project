@@ -157,7 +157,7 @@ public class GameState : MonoBehaviour
         if (amount <= 0)
             return;
 
-        // Carry excess experience forward and fully restore a member on each level-up.
+        // Carry excess experience forward without changing current HP or MP on level-up.
         foreach (PartyMemberState member in party)
         {
             if (member == null || member.Character == null)
@@ -167,8 +167,6 @@ public class GameState : MonoBehaviour
             {
                 member.Experience -= ExperienceToNextLevel(member.Level);
                 member.Level++;
-                member.CurrentHP = member.MaxHP;
-                member.CurrentMP = member.MaxMP;
             }
         }
     }

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Ironbreaker
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
   displayName: Ironbreaker
-  mpCost: 100
+  mpCost: 25
   effect: 1
-  power: 250
+  power: 750

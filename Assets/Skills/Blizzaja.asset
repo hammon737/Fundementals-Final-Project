@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Blizzaja
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
   displayName: Blizzaja
-  mpCost: 450
+  mpCost: 120
   effect: 1
-  power: 500
+  power: 1500

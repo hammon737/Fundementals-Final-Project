@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,8 +10,14 @@ public class NPCDialogue : MonoBehaviour
     [SerializeField] string playerTag = "Player";
     // Enable for cutscene dialogue that should begin on contact; leave off for E-key interactions.
     [SerializeField] bool startOnEnter;
+    [SerializeField] EnemyDefinition[] battleEnemies = Array.Empty<EnemyDefinition>();
 
     bool playerInRange;
+    bool waitingForDialogue;
+    bool waitingForBattle;
+    bool hasTriggeredOnEnter;
+    PlayerMove playerMovement;
+    BattleSystem battleSystem;
     Collider2D interactionArea;
 
     private void Awake()
@@ -22,30 +29,116 @@ public class NPCDialogue : MonoBehaviour
 
     private void Update()
     {
+        if (waitingForDialogue && dialogueSystem != null && !dialogueSystem.IsShowing)
+        {
+            waitingForDialogue = false;
+            StartFollowUpBattle();
+        }
+
         Keyboard keyboard = Keyboard.current;
         if (!playerInRange || keyboard == null || !keyboard.eKey.wasPressedThisFrame)
+            return;
+        battleSystem = FindAnyObjectByType<BattleSystem>();
+        if (battleSystem != null && battleSystem.IsBattleActive)
             return;
 
         StartSequence();
     }
 
-    private void StartSequence()
+    private bool StartSequence()
     {
         // Shared entry point keeps automatic and button-triggered dialogue validation consistent.
         if (dialogueSystem == null)
         {
             Debug.LogError("Assign a DialogueSystem to this NPC.", this);
-            return;
+            return false;
         }
 
         if (dialogueSequence == null)
         {
             Debug.LogError("Assign a DialogueSequence or TestDialogue asset to this NPC.", this);
+            return false;
+        }
+
+        if (dialogueSystem.IsShowing || waitingForDialogue || waitingForBattle)
+            return false;
+
+        DialogueSystem.DialogueLine[] lines = dialogueSequence.ToDialogueLines();
+        if (lines.Length == 0)
+        {
+            Debug.LogError("The assigned DialogueSequence has no entries.", this);
+            return false;
+        }
+
+        if (playerMovement == null)
+            playerMovement = FindAnyObjectByType<PlayerMove>();
+        if (playerMovement != null)
+            playerMovement.SetMovementPaused(true);
+
+        dialogueSystem.StartDialogue(lines);
+        if (!dialogueSystem.IsShowing)
+        {
+            if (playerMovement != null)
+                playerMovement.SetMovementPaused(false);
+            return false;
+        }
+
+        waitingForDialogue = true;
+        return true;
+    }
+
+    private void StartFollowUpBattle()
+    {
+        if (battleEnemies == null || battleEnemies.Length == 0)
+        {
+            if (playerMovement != null)
+                playerMovement.SetMovementPaused(false);
             return;
         }
 
-        if (!dialogueSystem.IsShowing)
-            dialogueSystem.StartDialogue(dialogueSequence.ToDialogueLines());
+        if (battleSystem == null)
+            battleSystem = FindAnyObjectByType<BattleSystem>();
+        if (battleSystem == null)
+        {
+            Debug.LogError("NPCDialogue could not find a BattleSystem for its follow-up encounter.", this);
+            if (playerMovement != null)
+                playerMovement.SetMovementPaused(false);
+            return;
+        }
+
+        if (!battleSystem.StartBattle(battleEnemies))
+        {
+            Debug.LogError("NPCDialogue could not start its follow-up encounter.", this);
+            if (playerMovement != null)
+                playerMovement.SetMovementPaused(false);
+            return;
+        }
+
+        waitingForBattle = true;
+        battleSystem.BattleClosed += ResumePlayerAfterBattle;
+    }
+
+    private void ResumePlayerAfterBattle()
+    {
+        bool wasVictory = battleSystem != null && battleSystem.LastBattleWasVictory;
+        if (battleSystem != null)
+            battleSystem.BattleClosed -= ResumePlayerAfterBattle;
+        waitingForBattle = false;
+        if (playerMovement != null)
+            playerMovement.SetMovementPaused(false);
+
+        if (wasVictory)
+            Destroy(gameObject);
+        else
+            hasTriggeredOnEnter = false;
+    }
+
+    private void OnDisable()
+    {
+        if (battleSystem != null)
+            battleSystem.BattleClosed -= ResumePlayerAfterBattle;
+        if (playerMovement != null && (waitingForDialogue || waitingForBattle))
+            playerMovement.SetMovementPaused(false);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -54,9 +147,13 @@ public class NPCDialogue : MonoBehaviour
         if (other.transform.root.CompareTag(playerTag) && !playerInRange)
         {
             playerInRange = true;
+            playerMovement = other.GetComponentInParent<PlayerMove>();
             // Start the cutscene once on entry; dialogue line advancement remains manual.
-            if (startOnEnter)
+            if (startOnEnter && !hasTriggeredOnEnter)
+            {
+                hasTriggeredOnEnter = true;
                 StartSequence();
+            }
         }
     }
 

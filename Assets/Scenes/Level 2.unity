@@ -476,6 +476,9 @@ GameObject:
   m_Component:
   - component: {fileID: 23490151}
   - component: {fileID: 23490150}
+  - component: {fileID: 23490152}
+  - component: {fileID: 23490153}
+  - component: {fileID: 23490154}
   m_Layer: 0
   m_Name: Glazer
   m_TagString: Untagged
@@ -558,6 +561,90 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &23490152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23490149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbaa34d4a77bb514f89e20876e9c3f92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSystem
+  canvas: {fileID: 0}
+  speakerText: {fileID: 0}
+  dialogueText: {fileID: 0}
+  advanceArrow: {fileID: 0}
+  charactersPerSecond: 45
+  dialogueFont: {fileID: 0}
+  placeholderPortrait: {fileID: 0}
+  characterPortrait: {fileID: 0}
+--- !u!114 &23490153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23490149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e09fdc0a1813b5d41a89754194bd72a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  dialogueSystem: {fileID: 23490152}
+  dialogueSequence: {fileID: 11400000, guid: 03e327e2c6d2558498585d4a19405c4f, type: 2}
+  playerTag: Player
+  startOnEnter: 0
+  battleEnemies:
+  - {fileID: 11400000, guid: a0d48d13709e4d7ebc3232dc7cb047be, type: 2}
+--- !u!61 &23490154
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23490149}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.42, y: 0.7}
+    newSize: {x: 0.42, y: 0.7}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.9, y: 1.2}
+  m_EdgeRadius: 0
 --- !u!1001 &29861084
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -672,67 +759,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: db53eaf345e8c2149b583f2da33734d7, type: 3}
---- !u!1001 &110582494
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4234931279214007638, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_Name
-      value: Battle Trigger
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.8448
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.18766
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8943109525174760203, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: battleSystem
-      value: 
-      objectReference: {fileID: 1506028701}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9977c8397357c65418395f085f406e85, type: 3}
 --- !u!4 &126094168 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8865184228734088332, guid: cfdbd0ab2fc41944ab722583d54f2ab2, type: 3}
@@ -8824,6 +8850,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 246981505}
     m_Modifications:
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
     - target: {fileID: 4889956414057834679, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
       propertyPath: enemyPath
       value: 
@@ -8885,6 +8923,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 246981505}
     m_Modifications:
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
     - target: {fileID: 4889956414057834679, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
       propertyPath: enemyPath
       value: 
@@ -8951,6 +9001,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 246981505}
     m_Modifications:
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: encounterEnemies.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 1107627d3fbc57d4692a39afd46f127b, type: 2}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
     - target: {fileID: 2398511209733606964, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: m_LocalPosition.x
       value: 23.3
@@ -9005,6 +9087,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2398511209733606964, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
   m_PrefabInstance: {fileID: 502935712}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &548962179
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 49.39201
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -7.21981
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7775688691306582089, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_Name
+      value: SceneFadeIn
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
 --- !u!4 &655604980 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 76490807312985894, guid: db53eaf345e8c2149b583f2da33734d7, type: 3}
@@ -25545,6 +25684,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25555,6 +25714,102 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5231875696033784842, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
   m_PrefabInstance: {fileID: 877355325}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &910000101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 910000102}
+  - component: {fileID: 910000103}
+  - component: {fileID: 910000104}
+  m_Layer: 0
+  m_Name: Level 2 Midpoint Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &910000102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.5, y: -12.1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &910000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e09fdc0a1813b5d41a89754194bd72a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  dialogueSystem: {fileID: 23490152}
+  dialogueSequence: {fileID: 11400000, guid: 22a8f4c6642c4b0089c2c7d4a0f82a33, type: 2}
+  playerTag: Player
+  startOnEnter: 1
+  battleEnemies: []
+--- !u!61 &910000104
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000101}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 4, y: 4}
+  m_EdgeRadius: 0
 --- !u!1001 &923336501
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25710,6 +25965,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -98909,11 +99184,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4410195006671617297, guid: accede7e05dfd974da6a58476b60ade5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.9409122
+      value: -5.3529587
       objectReference: {fileID: 0}
     - target: {fileID: 4410195006671617297, guid: accede7e05dfd974da6a58476b60ade5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0045394897
+      value: -0.0038499832
       objectReference: {fileID: 0}
     - target: {fileID: 4410195006671617297, guid: accede7e05dfd974da6a58476b60ade5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -98976,6 +99251,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 246981505}
     m_Modifications:
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
     - target: {fileID: 1569784465462517475, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
       propertyPath: enemyPath
       value: 
@@ -99119,6 +99406,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 246981505}
     m_Modifications:
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: encounterEnemies.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 1107627d3fbc57d4692a39afd46f127b, type: 2}
     - target: {fileID: 2398511209733606964, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: m_LocalPosition.x
       value: 38.28
@@ -99181,6 +99500,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 246981505}
     m_Modifications:
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: encounterEnemies.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
     - target: {fileID: 2398511209733606964, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14.73724
@@ -99243,6 +99594,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 246981505}
     m_Modifications:
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
     - target: {fileID: 4889956414057834679, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
       propertyPath: enemyPath
       value: 
@@ -99514,7 +99877,7 @@ Transform:
   m_GameObject: {fileID: 1541444108}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22.359087, y: 11.0045395, z: -10}
+  m_LocalPosition: {x: -20.94704, y: 11.00385, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -99709,6 +100072,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0cff7c36f4437ba459c47a8d9389e2cc, type: 2}
+    - target: {fileID: 7434291364585280257, guid: 1ac2d8ae1552a3e45a2ce36750415874, type: 3}
+      propertyPath: 'encounterEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: fe7cbf176400db94e85dd0214dd807de, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -100995,6 +101378,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 246981505}
     m_Modifications:
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: 939659737741519610, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
     - target: {fileID: 1569784465462517475, guid: bba29d5fb691f2a45b2f2a415444b835, type: 3}
       propertyPath: enemyPath
       value: 
@@ -101113,6 +101508,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 246981505}
     m_Modifications:
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleMusic
+      value: 
+      objectReference: {fileID: 230465876}
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: 686629259792895541, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
+      propertyPath: battleRoomBackground
+      value: 
+      objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
     - target: {fileID: 4889956414057834679, guid: 9642f50aa23e4234c825b64f1a5b71b8, type: 3}
       propertyPath: enemyPath
       value: 
@@ -101304,10 +101711,11 @@ SceneRoots:
   - {fileID: 1541444111}
   - {fileID: 1675672913}
   - {fileID: 1944023378}
-  - {fileID: 110582494}
   - {fileID: 1506028700}
   - {fileID: 230465878}
   - {fileID: 796676038}
   - {fileID: 246981505}
   - {fileID: 23490151}
   - {fileID: 6192976644074706338}
+  - {fileID: 910000102}
+  - {fileID: 548962179}

@@ -5,21 +5,43 @@ public class FinalBossPhases : MonoBehaviour
     [SerializeField] EnemyDefinition finalBoss;
     private float health;
     Animator animator;
+    private bool battleHealthIsSet;
     
     void Start()
     {
         animator = GetComponent<Animator>();
-        health = finalBoss.getHP();
+        if (!battleHealthIsSet)
+            health = finalBoss.getHP();
+        FindPhase();
     }
 
     void Update()
     {
-        health = finalBoss.getHP();
+        if (!battleHealthIsSet)
+            health = finalBoss.getHP();
+        FindPhase();
+    }
+
+    public void SetBattleHealth(int currentHealth)
+    {
+        battleHealthIsSet = true;
+        health = Mathf.Max(0, currentHealth);
+        if (animator == null)
+            animator = GetComponent<Animator>();
         FindPhase();
     }
 
     void FindPhase()
     {
+        if (animator == null)
+            animator = GetComponent<Animator>();
+        if (animator == null)
+        {
+            Debug.LogError("Final boss phase animation requires an Animator component.", this);
+            enabled = false;
+            return;
+        }
+
         if (health >= 14000)
         {
             animator.SetBool("Phase1", true);
@@ -41,7 +63,7 @@ public class FinalBossPhases : MonoBehaviour
             animator.SetBool("Phase3", true);
             animator.SetBool("Defeated", false);
         }
-        else if (health <= 1)
+        else
         {
             animator.SetBool("Phase1", false);
             animator.SetBool("Phase2", false);

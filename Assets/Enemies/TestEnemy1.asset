@@ -12,11 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb878d8f0b8aa014f996dc7bb02749fc, type: 3}
   m_Name: TestEnemy1
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
-  displayName: Enemy
-  maxHP: 60
-  attack: 12
-  defense: 8
+  displayName: Cultist
+  maxHP: 3500
+  attack: 1000
+  defense: 300
   experienceReward: 25
   goldReward: 10
   artwork: {fileID: -4424639891517422229, guid: d370771b3c67ee74399817ee649482a5, type: 3}
+  enemySkillUseChance: 0.45
+  skills:
+  - {fileID: 11400000, guid: 77ff10c158404dd7b267e6b2ada5919c, type: 2}
+  - {fileID: 11400000, guid: e483f0b9b43d40eabb7ea6d4c643fd76, type: 2}
   possibleDrops: []

@@ -164,12 +164,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryRecap
   recapLines:
-  - Ren, Kiri, Rio, and Maya have followed the path laid out by the being they call
-    their god.
-  - They seek the Malevolence, whose awakening could bring ruin to their world.
-  - Deep within a cavern, the party searches for a mysterious man whose magic may
-    lead them to the Malevolence.
-  - But the cavern is full of traps, and time is running out.
+  - Long before time had a name, two beings clashed with one another.
+  - One stood with benevolence and hope, the other with malice and despair painting
+    its heart black.
+  - The two fought for eons on end - the one dubbed 'malevolent' using its dark power
+    to absorb planets into itself.
+  - 'It had one goal: to consume the entire universe and rewrite it in its own image.'
+  - The one tainted with benevolence fought back against this...
+  - Yet, it could not stop the Malevolence's descent to Earth.
+  - So... in his desparation, the Benevolent One sought out those with high willpower
+    and potential.
+  - Four humans were chosen - Ren, Maya, Kiri, and Rio.
+  - Each one with their own unique traits and characteristics - the Benevolent One
+    blessed them with the power to fight.
+  - The Malevolence had made itself at home deep within Earth's innards...
+  - And was preparing to consume the entire planet.
+  - The heroes sought it out across the entire world...
+  - And now - they enter a cavern at world's edge...
+  - Where the Malevolence - and their final battle - lies...
+  openingSequence: {fileID: 0}
   nextSceneName: Level 1
   charactersPerSecond: 35
   arrowBobHeight: 8

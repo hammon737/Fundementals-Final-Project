@@ -191,6 +191,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 151614594}
   m_CullTransparentMesh: 1
+--- !u!1001 &174450708
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 442.91223
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 436.03397
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439054847697340541, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7775688691306582089, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
+      propertyPath: m_Name
+      value: SceneFadeIn
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f4594e23e1cc83b46b7f78a647d0fc16, type: 3}
 --- !u!1 &283505942
 GameObject:
   m_ObjectHideFlags: 0
@@ -251,7 +308,7 @@ MonoBehaviour:
   m_text: MAIN MENU
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
-  m_sharedMaterial: {fileID: -1115318707132707278, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
+  m_sharedMaterial: {fileID: 661677755367655259, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -388,7 +445,7 @@ MonoBehaviour:
   m_text: TRY AGAIN?
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
-  m_sharedMaterial: {fileID: -1115318707132707278, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
+  m_sharedMaterial: {fileID: 661677755367655259, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1066,7 +1123,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0.1, y: -18.400002}
+  m_AnchoredPosition: {x: 0.1, y: -40.5}
   m_SizeDelta: {x: 236.5397, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1108450175
@@ -1092,7 +1149,7 @@ MonoBehaviour:
   m_text: GAME OVER
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
-  m_sharedMaterial: {fileID: -1115318707132707278, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
+  m_sharedMaterial: {fileID: 661677755367655259, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1525,7 +1582,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -0.2, y: -51.8}
+  m_AnchoredPosition: {x: -0.2, y: -77.9}
   m_SizeDelta: {x: 236.5397, y: 23.9084}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1535661812
@@ -1551,7 +1608,7 @@ MonoBehaviour:
   m_text: The Malevolence shall rise again
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
-  m_sharedMaterial: {fileID: -1115318707132707278, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
+  m_sharedMaterial: {fileID: 661677755367655259, guid: cfa13ec22a29fd743b624309eef98fc7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2072,3 +2129,4 @@ SceneRoots:
   - {fileID: 2001272125}
   - {fileID: 1080450104}
   - {fileID: 1949590054}
+  - {fileID: 174450708}

@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class BattleSystem : MonoBehaviour
 {
@@ -20,6 +21,12 @@ public class BattleSystem : MonoBehaviour
     {
         public GameObject root;
         public Image battleSprite;
+        public RectTransform battleSpriteRoot;
+        public Animator battleAnimator;
+        public GameObject artworkInstance;
+        public SpriteRenderer artworkSource;
+        public SpriteRenderer[] artworkRenderers;
+        public FinalBossPhases finalBossPhases;
         public TextMeshProUGUI nameText;
         public TextMeshProUGUI hpText;
         public Image hpFill;
@@ -39,6 +46,7 @@ public class BattleSystem : MonoBehaviour
         public Image mpFill;
         public Image battleSprite;
         public RectTransform battleSpriteRoot;
+        public Animator battleAnimator;
         public Vector2 battleSpriteTarget;
     }
 
@@ -93,10 +101,13 @@ public class BattleSystem : MonoBehaviour
     System.Action<EnemyState> pendingEnemyTargetAction;
 
     private static readonly string[] ActionLabels = { "Attack", "Skill", "Item", "Defend", "Flee" };
+    private const float BattleResultDisplayDelay = 2.5f;
+    private const float FinalBossDefeatDisplayDelay = 6f;
 
     public event System.Action BattleClosed;
 
     public bool IsBattleActive => isBattleActive || isTransitioning || (battlePanel != null && battlePanel.activeSelf);
+    public bool LastBattleWasVictory { get; private set; }
 
     private void Awake()
     {
@@ -139,6 +150,26 @@ public class BattleSystem : MonoBehaviour
         else if (keyboard.digit5Key.wasPressedThisFrame) Flee();
     }
 
+    private void LateUpdate()
+    {
+        foreach (EnemyUI row in enemyRows)
+        {
+            if (row.artworkSource == null)
+                continue;
+
+            foreach (SpriteRenderer renderer in row.artworkRenderers)
+                renderer.enabled = false;
+
+            Sprite animatedSprite = row.artworkSource.sprite;
+            if (row.battleSprite.sprite != animatedSprite)
+            {
+                row.battleSprite.sprite = animatedSprite;
+                row.battleSprite.enabled = animatedSprite != null;
+                row.battleSprite.preserveAspect = animatedSprite != null;
+            }
+        }
+    }
+
     public bool StartBattle(EnemyDefinition[] encounterEnemies)
     {
         return StartBattle(encounterEnemies, null);
@@ -148,6 +179,9 @@ public class BattleSystem : MonoBehaviour
     {
         if (isBattleActive || isTransitioning || (battlePanel != null && battlePanel.activeSelf))
             return false;
+        DialogueSystem dialogueSystem = FindAnyObjectByType<DialogueSystem>();
+        if (dialogueSystem != null)
+            dialogueSystem.Close();
         if (gameState == null)
             gameState = GameState.Instance;
         if (gameState == null || encounterEnemies == null || encounterEnemies.Length == 0)
@@ -173,6 +207,7 @@ public class BattleSystem : MonoBehaviour
         }
 
         isBattleActive = true;
+        LastBattleWasVictory = false;
         isResolvingTurn = false;
         isTransitioning = true;
         defending = false;
@@ -205,6 +240,7 @@ public class BattleSystem : MonoBehaviour
         int damage = Mathf.Max(1, GetEffectiveAttackPower(attacker) - target.Definition.Defense);
         target.HP = Mathf.Max(0, target.HP - damage);
         SetMessage(attacker.Character.DisplayName + " attacks " + target.Definition.DisplayName + " for " + damage + " damage.");
+        StartCoroutine(AnimateAttack(GetPartyActor(attacker), GetEnemyActor(target), false));
         RefreshUI();
         if (AllEnemiesDefeated())
         {
@@ -273,7 +309,10 @@ public class BattleSystem : MonoBehaviour
         List<SkillDefinition> skills = new List<SkillDefinition>();
         foreach (SkillDefinition candidate in user.Character.Skills)
         {
-            if (candidate != null)
+            if (candidate != null &&
+                (candidate.Effect == SkillEffect.DamageEnemy ||
+                 candidate.Effect == SkillEffect.HealParty ||
+                 candidate.Effect == SkillEffect.BoostStats))
                 skills.Add(candidate);
         }
         if (skills.Count == 0)
@@ -325,8 +364,12 @@ public class BattleSystem : MonoBehaviour
         GetNextLivingMember();
         if (skill.Effect == SkillEffect.DamageEnemy)
         {
-            damageTarget.HP = Mathf.Max(0, damageTarget.HP - skill.Power);
-            SetMessage(user.Character.DisplayName + " uses " + skill.DisplayName + " for " + skill.Power + " damage.");
+            int standardDamage = Mathf.Max(1, GetEffectiveAttackPower(user) - damageTarget.Definition.Defense);
+            int scaledDamage = Mathf.RoundToInt(skill.Power * 1.5f);
+            int damage = Mathf.Max(standardDamage + 1, scaledDamage - damageTarget.Definition.Defense);
+            damageTarget.HP = Mathf.Max(0, damageTarget.HP - damage);
+            SetMessage(user.Character.DisplayName + " uses " + skill.DisplayName + " for " + damage + " damage.");
+            StartCoroutine(AnimateAttack(GetPartyActor(user), GetEnemyActor(damageTarget), true));
         }
         else if (skill.Effect == SkillEffect.HealParty)
         {
@@ -370,7 +413,7 @@ public class BattleSystem : MonoBehaviour
 
     private IEnumerator EnemyTurn()
     {
-        // Each surviving enemy attacks once; a party defeat ends the phase immediately.
+        // Each surviving enemy acts once, sometimes using one of its authored skills.
         isResolvingTurn = true;
         SetButtons(false);
         yield return new WaitForSecondsRealtime(Mathf.Max(0f, actionDelay));
@@ -378,18 +421,39 @@ public class BattleSystem : MonoBehaviour
         List<EnemyState> livingEnemies = enemies.FindAll(enemy => enemy.HP > 0);
         foreach (EnemyState enemy in livingEnemies)
         {
-            PartyMemberState target = FindRandomLivingMember();
-            if (target == null)
+            if (AllPartyDefeated())
             {
                 FinishBattle(false);
                 yield break;
             }
 
-            int rawDamage = Mathf.Max(1, enemy.Definition.Attack - GetEffectiveDefensePower(target));
-            int damage = defending ? Mathf.Max(1, rawDamage / 2) : rawDamage;
-            target.CurrentHP = Mathf.Max(0, target.CurrentHP - damage);
-            SetMessage(enemy.Definition.DisplayName + " hits " + target.Character.DisplayName + " for " + damage + " damage.");
+            SkillDefinition skill = ChooseEnemySkill(enemy);
+            if (skill != null)
+            {
+                UseEnemySkill(enemy, skill);
+            }
+            else
+            {
+                PartyMemberState target = FindRandomLivingMember();
+                if (target == null)
+                {
+                    FinishBattle(false);
+                    yield break;
+                }
+
+                int rawDamage = Mathf.Max(1, enemy.Definition.Attack - GetEffectiveDefensePower(target));
+                int damage = defending ? Mathf.Max(1, rawDamage / 2) : rawDamage;
+                int appliedDamage = target.TakeDamage(damage);
+                StartCoroutine(AnimateAttack(GetEnemyActor(enemy), GetPartyActor(target), false));
+                SetMessage(enemy.Definition.DisplayName + " hits " + target.Character.DisplayName + " for " + appliedDamage + " damage.");
+            }
+
             RefreshUI();
+            if (AllPartyDefeated())
+            {
+                FinishBattle(false);
+                yield break;
+            }
             yield return new WaitForSecondsRealtime(Mathf.Max(0f, actionDelay));
         }
 
@@ -407,10 +471,150 @@ public class BattleSystem : MonoBehaviour
         RefreshUI();
     }
 
+    private SkillDefinition ChooseEnemySkill(EnemyState enemy)
+    {
+        if (enemy.Definition.Skills.Length == 0 ||
+            Random.value >= enemy.Definition.EnemySkillUseChance)
+            return null;
+
+        List<SkillDefinition> usableSkills = new List<SkillDefinition>();
+        foreach (SkillDefinition skill in enemy.Definition.Skills)
+        {
+            if (skill == null)
+                continue;
+
+            if (skill.Effect == SkillEffect.HealSelf)
+            {
+                if (enemy.HP < enemy.Definition.MaxHP)
+                    usableSkills.Add(skill);
+            }
+            else if (skill.Effect == SkillEffect.DamageParty ||
+                     skill.Effect == SkillEffect.DamageAllParty)
+            {
+                usableSkills.Add(skill);
+            }
+            else if (skill.Effect == SkillEffect.SetAllPartyHPToOne)
+            {
+                foreach (PartyMemberState member in gameState.Party)
+                {
+                    if (member != null && member.IsAlive && member.CurrentHP > 1)
+                    {
+                        usableSkills.Add(skill);
+                        break;
+                    }
+                }
+            }
+        }
+
+        float totalWeight = 0f;
+        SkillDefinition lastSelectableSkill = null;
+        foreach (SkillDefinition skill in usableSkills)
+        {
+            if (skill.EnemySelectionWeight <= 0f)
+                continue;
+
+            totalWeight += skill.EnemySelectionWeight;
+            lastSelectableSkill = skill;
+        }
+
+        if (lastSelectableSkill == null)
+            return null;
+
+        float selection = Random.value * totalWeight;
+        foreach (SkillDefinition skill in usableSkills)
+        {
+            if (skill.EnemySelectionWeight <= 0f)
+                continue;
+
+            selection -= skill.EnemySelectionWeight;
+            if (selection < 0f)
+                return skill;
+        }
+
+        return lastSelectableSkill;
+    }
+
+    private void UseEnemySkill(EnemyState enemy, SkillDefinition skill)
+    {
+        if (skill.Effect == SkillEffect.SetAllPartyHPToOne)
+        {
+            PartyMemberState firstTarget = null;
+            foreach (PartyMemberState member in gameState.Party)
+            {
+                if (member == null || !member.IsAlive)
+                    continue;
+
+                member.CurrentHP = 1;
+                if (firstTarget == null)
+                    firstTarget = member;
+            }
+
+            if (firstTarget != null)
+                StartCoroutine(AnimateAttack(GetEnemyActor(enemy), GetPartyActor(firstTarget), true));
+            SetMessage(enemy.Definition.DisplayName + " uses " + skill.DisplayName +
+                       " and reduces all living party members to 1 HP.");
+            return;
+        }
+
+        if (skill.Effect == SkillEffect.HealSelf)
+        {
+            int healAmount = Mathf.Max(1, Mathf.RoundToInt(enemy.Definition.MaxHP * skill.Power / 100f));
+            int restored = Mathf.Min(healAmount, enemy.Definition.MaxHP - enemy.HP);
+            enemy.HP += restored;
+            SetMessage(enemy.Definition.DisplayName + " uses " + skill.DisplayName + " and restores " + restored + " HP.");
+            return;
+        }
+
+        if (skill.Effect == SkillEffect.DamageParty)
+        {
+            PartyMemberState target = FindRandomLivingMember();
+            if (target == null)
+                return;
+
+            int damage = ApplyEnemySkillDamage(enemy, skill, target);
+            StartCoroutine(AnimateAttack(GetEnemyActor(enemy), GetPartyActor(target), true));
+            SetMessage(enemy.Definition.DisplayName + " uses " + skill.DisplayName + " on " +
+                       target.Character.DisplayName + " for " + damage + " damage.");
+            return;
+        }
+
+        if (skill.Effect == SkillEffect.DamageAllParty)
+        {
+            int totalDamage = 0;
+            PartyMemberState firstTarget = null;
+            foreach (PartyMemberState target in gameState.Party)
+            {
+                if (target == null || !target.IsAlive)
+                    continue;
+
+                if (firstTarget == null)
+                    firstTarget = target;
+                totalDamage += ApplyEnemySkillDamage(enemy, skill, target);
+            }
+
+            if (firstTarget != null)
+                StartCoroutine(AnimateAttack(GetEnemyActor(enemy), GetPartyActor(firstTarget), true));
+            SetMessage(enemy.Definition.DisplayName + " uses " + skill.DisplayName +
+                       " against the party for " + totalDamage + " total damage.");
+        }
+    }
+
+    private int ApplyEnemySkillDamage(EnemyState enemy, SkillDefinition skill, PartyMemberState target)
+    {
+        int scaledEnemyPower = enemy.Definition.Attack +
+                               Mathf.CeilToInt(enemy.Definition.MaxHP * 0.01f);
+        int rawDamage = Mathf.Max(1, Mathf.RoundToInt(scaledEnemyPower * skill.Power / 100f));
+        int damage = Mathf.Max(1, rawDamage - GetEffectiveDefensePower(target));
+        if (defending)
+            damage = Mathf.Max(1, damage / 2);
+        return target.TakeDamage(damage);
+    }
+
     private void FinishBattle(bool victory)
     {
         isResolvingTurn = false;
         isBattleActive = false;
+        LastBattleWasVictory = victory;
         SetButtons(false);
         if (victory)
         {
@@ -436,15 +640,25 @@ public class BattleSystem : MonoBehaviour
             SetMessage("The party has been defeated.");
         }
         RefreshUI();
-        StartCoroutine(CloseBattleAfterDelay());
+        StartCoroutine(CloseBattleAfterDelay(victory && HasDefeatedFinalBoss(), !victory));
     }
 
-    private IEnumerator CloseBattleAfterDelay()
+    private IEnumerator CloseBattleAfterDelay(bool finalBossDefeated = false, bool loadGameOver = false)
     {
-        // Keep the result message visible before the closing scene transition.
-        yield return new WaitForSecondsRealtime(2.5f);
+        // The slowed final-boss defeat clip and its phase transition need extra playback time.
+        float displayDelay = finalBossDefeated
+            ? FinalBossDefeatDisplayDelay
+            : BattleResultDisplayDelay;
+        yield return new WaitForSecondsRealtime(displayDelay);
         if (battlePanel != null && !isBattleActive)
-            yield return TransitionOutOfBattle();
+            yield return TransitionOutOfBattle(loadGameOver);
+        if (loadGameOver)
+        {
+            // The battle canvas persists across scenes; hide its black curtain so GameOver can fade in.
+            if (transitionCurtain != null)
+                transitionCurtain.gameObject.SetActive(false);
+            SceneManager.LoadScene("GameOver");
+        }
     }
 
     private bool CanAct()
@@ -525,6 +739,102 @@ public class BattleSystem : MonoBehaviour
                 living.Add(member);
         }
         return living.Count == 0 ? null : living[Random.Range(0, living.Count)];
+    }
+
+    private RectTransform GetPartyActor(PartyMemberState member)
+    {
+        int index = FindPartyMemberIndex(member);
+        return index >= 0 && index < partyRows.Count ? partyRows[index].battleSpriteRoot : null;
+    }
+
+    private RectTransform GetEnemyActor(EnemyState enemy)
+    {
+        int index = enemies.IndexOf(enemy);
+        return index >= 0 && index < enemyRows.Count ? enemyRows[index].battleSpriteRoot : null;
+    }
+
+    private void SetAnimatorAction(RectTransform actor, string parameter, bool trigger)
+    {
+        Animator animator = GetActorAnimator(actor);
+        if (animator == null || animator.runtimeAnimatorController == null) return;
+        if (trigger)
+            animator.SetTrigger(parameter);
+        else
+            animator.SetBool(parameter, true);
+    }
+
+    private static Animator GetActorAnimator(RectTransform actor)
+    {
+        if (actor == null)
+            return null;
+
+        Animator[] animators = actor.GetComponentsInChildren<Animator>(true);
+        foreach (Animator animator in animators)
+        {
+            if (animator.enabled && animator.runtimeAnimatorController != null)
+                return animator;
+        }
+        return null;
+    }
+
+    private IEnumerator IdleActorMotion(RectTransform actor)
+    {
+        if (actor == null) yield break;
+        Vector3 baseScale = actor.localScale;
+        float phase = Random.Range(0f, Mathf.PI * 2f);
+        while (actor != null && actor.gameObject.activeInHierarchy)
+        {
+            float pulse = 1f + Mathf.Sin(Time.unscaledTime * 1.8f + phase) * 0.012f;
+            actor.localScale = new Vector3(baseScale.x * pulse, baseScale.y * pulse, baseScale.z);
+            yield return null;
+        }
+    }
+
+    private IEnumerator AnimateAttack(RectTransform attacker, RectTransform target, bool skill)
+    {
+        if (attacker == null)
+            yield break;
+
+        Animator attackerAnimator = GetActorAnimator(attacker);
+        if (attackerAnimator != null)
+            attackerAnimator.SetTrigger("Attack");
+
+        Vector3 startScale = attacker.localScale;
+        Vector2 startPosition = attacker.anchoredPosition;
+        Vector2 attackDirection = target != null ? (target.anchoredPosition - startPosition).normalized : Vector2.right;
+        float elapsed = 0f;
+        float duration = Mathf.Max(0.12f, actionDelay * 0.35f);
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float forward = Mathf.Sin(t * Mathf.PI);
+            attacker.anchoredPosition = startPosition + attackDirection * (skill ? 32f : 18f) * forward;
+            attacker.localScale = startScale * (1f + forward * 0.08f);
+            yield return null;
+        }
+
+        attacker.anchoredPosition = startPosition;
+        attacker.localScale = startScale;
+
+        if (target != null)
+        {
+            Animator targetAnimator = GetActorAnimator(target);
+            if (targetAnimator != null)
+                targetAnimator.SetTrigger("Hit");
+
+            Vector2 targetStart = target.anchoredPosition;
+            elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                target.anchoredPosition = targetStart + Vector2.right * Mathf.Sin(t * Mathf.PI * 4f) * 6f;
+                yield return null;
+            }
+            target.anchoredPosition = targetStart;
+        }
     }
 
     private PartyMemberState FindMostInjuredMember()
@@ -612,6 +922,34 @@ public class BattleSystem : MonoBehaviour
         return enemies.TrueForAll(enemy => enemy.HP <= 0);
     }
 
+    private bool HasDefeatedFinalBoss()
+    {
+        int rowCount = Mathf.Min(enemyRows.Count, enemies.Count);
+        for (int i = 0; i < rowCount; i++)
+        {
+            if (enemyRows[i].finalBossPhases != null && enemies[i].HP <= 0)
+                return true;
+        }
+        return false;
+    }
+
+    private string GetEncounterOpeningMessage()
+    {
+        foreach (EnemyState enemy in enemies)
+        {
+            if (enemy.Definition != null && enemy.Definition.DisplayName == "Sephiroth")
+                return "The One-Winged Angel descends! Fight on!";
+        }
+
+        foreach (EnemyUI enemyRow in enemyRows)
+        {
+            if (enemyRow.finalBossPhases != null)
+                return "This is the end of your road! Finish the fight!";
+        }
+
+        return "Enemies approach! Select a command.";
+    }
+
     private bool AllPartyDefeated()
     {
         foreach (PartyMemberState member in gameState.Party)
@@ -688,6 +1026,9 @@ public class BattleSystem : MonoBehaviour
         transitionCurtain = curtainObject.GetComponent<Image>();
         transitionCurtain.color = new Color(0f, 0f, 0f, 0f);
         transitionCurtain.raycastTarget = true;
+        Canvas curtainCanvas = curtainObject.AddComponent<Canvas>();
+        curtainCanvas.overrideSorting = true;
+        curtainCanvas.sortingOrder = 2;
         curtainObject.SetActive(false);
     }
 
@@ -697,6 +1038,12 @@ public class BattleSystem : MonoBehaviour
     private static readonly Color PanelColor = new Color(0.025f, 0.07f, 0.15f, 0.97f);
 
     private RectTransform CreateStageSprite(string objectName, Transform parent, Vector2 anchor, Vector2 size, Sprite sprite, out Image image)
+    {
+        return CreateStageSprite(objectName, parent, anchor, size, sprite, null, out image, out _);
+    }
+
+    private RectTransform CreateStageSprite(string objectName, Transform parent, Vector2 anchor, Vector2 size, Sprite sprite,
+        RuntimeAnimatorController animatorController, out Image image, out Animator animator)
     {
         // Stage sprites have separate transforms so they can slide into view during the transition.
         GameObject actor = new GameObject(objectName, typeof(RectTransform), typeof(Image), typeof(Outline));
@@ -717,6 +1064,14 @@ public class BattleSystem : MonoBehaviour
         outline.effectColor = new Color(0.64f, 0.81f, 0.95f, 0.8f);
         outline.effectDistance = new Vector2(2f, 2f);
         outline.enabled = sprite != null;
+        animator = null;
+        if (animatorController != null)
+        {
+            animator = actor.AddComponent<Animator>();
+            animator.runtimeAnimatorController = animatorController;
+            animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        }
+        StartCoroutine(IdleActorMotion(rect));
         return rect;
     }
 
@@ -741,7 +1096,7 @@ public class BattleSystem : MonoBehaviour
         BuildPartyRows();
         BuildEnemyRows();
         SetBattleRoomBackground(battleRoomBackground != null ? battleRoomBackground : defaultBattleRoomBackground);
-        SetMessage("Enemies approach! Select a command.");
+        SetMessage(GetEncounterOpeningMessage());
         RefreshUI();
 
         battlePanel.SetActive(true);
@@ -754,15 +1109,22 @@ public class BattleSystem : MonoBehaviour
         RefreshUI();
     }
 
-    private IEnumerator TransitionOutOfBattle()
+    private IEnumerator TransitionOutOfBattle(bool keepScreenBlack = false)
     {
         isTransitioning = true;
         transitionCurtain.gameObject.SetActive(true);
         transitionCurtain.color = Color.clear;
         yield return FadeTransitionCurtain(0f, 1f, transitionDuration * 0.5f, Color.black, false, false);
         battlePanel.SetActive(false);
-        yield return FadeTransitionCurtain(1f, 0f, transitionDuration * 0.5f, Color.black, false, false);
-        transitionCurtain.gameObject.SetActive(false);
+        if (keepScreenBlack)
+        {
+            transitionCurtain.color = Color.black;
+        }
+        else
+        {
+            yield return FadeTransitionCurtain(1f, 0f, transitionDuration * 0.5f, Color.black, false, false);
+            transitionCurtain.gameObject.SetActive(false);
+        }
         isTransitioning = false;
         BattleClosed?.Invoke();
     }
@@ -1131,6 +1493,9 @@ public class BattleSystem : MonoBehaviour
                 partyRows[i].battleSprite.preserveAspect = battler != null;
                 if (partyRows[i].battleSpriteRoot != null)
                     partyRows[i].battleSpriteRoot.gameObject.SetActive(battler != null);
+                if (partyRows[i].battleAnimator != null)
+                    partyRows[i].battleAnimator.runtimeAnimatorController =
+                        member != null && member.Character != null ? member.Character.BattleAnimatorController : null;
             }
             return;
         }
@@ -1168,7 +1533,10 @@ public class BattleSystem : MonoBehaviour
                 ? (member.Character.BattleSprite != null ? member.Character.BattleSprite : member.Character.Portrait)
                 : null;
             Image stageSprite;
-            RectTransform stageRoot = CreateStageSprite("Party Battler " + (i + 1), battlePanel.transform, spriteAnchor, new Vector2(130f, 182f), battler, out stageSprite);
+            Animator battleAnimator;
+            RectTransform stageRoot = CreateStageSprite("Party Battler " + (i + 1), battlePanel.transform, spriteAnchor, new Vector2(130f, 182f), battler,
+                member != null && member.Character != null ? member.Character.BattleAnimatorController : null,
+                out stageSprite, out battleAnimator);
             stageRoot.SetSiblingIndex(partyStatusRoot.GetSiblingIndex() + 1);
 
             PartyMemberUI ui = new PartyMemberUI
@@ -1185,6 +1553,7 @@ public class BattleSystem : MonoBehaviour
                 mpFill = CreateGauge(panel.transform, "MP", new Vector2(0.04f, 0.06f), new Vector2(0.96f, 0.1f), new Color(0.28f, 0.65f, 1f, 1f)),
                 battleSprite = stageSprite,
                 battleSpriteRoot = stageRoot,
+                battleAnimator = battleAnimator,
                 battleSpriteTarget = stageRoot.anchoredPosition
             };
             partyRows.Add(ui);
@@ -1207,10 +1576,10 @@ public class BattleSystem : MonoBehaviour
             // Encounters with the same enemy count can reuse their stage UI instead of rebuilding it.
             for (int i = 0; i < enemyRows.Count; i++)
             {
-                Sprite artwork = enemies[i].Definition.Artwork;
-                enemyRows[i].battleSprite.sprite = artwork;
-                enemyRows[i].battleSprite.enabled = artwork != null;
-                enemyRows[i].battleSprite.preserveAspect = artwork != null;
+                EnemyDefinition definition = enemies[i].Definition;
+                SetEnemyArtwork(enemyRows[i], definition);
+                enemyRows[i].battleSpriteRoot.sizeDelta = new Vector2(130f, 182f) * definition.BattleSpriteScale;
+                SetEnemyHealthBarOnTop(enemyRows[i], definition.DisplayName);
                 enemyRows[i].root.SetActive(true);
             }
             return;
@@ -1229,7 +1598,11 @@ public class BattleSystem : MonoBehaviour
             int rowIndex = i / 2;
             Vector2 anchor = new Vector2(0.2f + column * 0.15f, 0.42f + rowIndex * 0.2f);
             Image stageSprite;
-            RectTransform root = CreateStageSprite("Enemy Battler " + (i + 1), enemyListRoot, anchor, new Vector2(210f, 260f), definition.Artwork, out stageSprite);
+            Animator battleAnimator;
+            RectTransform root = CreateStageSprite("Enemy Battler " + (i + 1), enemyListRoot, anchor,
+                new Vector2(130f, 182f) * definition.BattleSpriteScale, definition.Artwork,
+                definition.ArtworkObject == null ? definition.BattleAnimatorController : null,
+                out stageSprite, out battleAnimator);
             TextMeshProUGUI nameText = CreateText("Enemy Name", root, new Vector2(0f, 0.12f), new Vector2(1f, 0.23f), 15, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold, statusFont);
             TextMeshProUGUI hpText = CreateText("Enemy HP", root, new Vector2(0f, 0.045f), new Vector2(1f, 0.13f), 12, TextAnchor.MiddleCenter, Color.white, FontStyle.Normal, statusFont);
             Image hpFill = CreateGauge(root, "Enemy HP", new Vector2(0.08f, 0.015f), new Vector2(0.92f, 0.045f), new Color(0.24f, 0.86f, 0.48f, 1f));
@@ -1237,11 +1610,129 @@ public class BattleSystem : MonoBehaviour
             {
                 root = root.gameObject,
                 battleSprite = stageSprite,
+                battleSpriteRoot = root,
+                battleAnimator = battleAnimator,
                 nameText = nameText,
                 hpText = hpText,
                 hpFill = hpFill
             };
+            SetEnemyArtwork(ui, definition);
+            SetEnemyHealthBarOnTop(ui, definition.DisplayName);
             enemyRows.Add(ui);
+        }
+    }
+
+    private static void SetEnemyHealthBarOnTop(EnemyUI row, string enemyDisplayName)
+    {
+        Transform healthBarRoot = row.hpFill.transform.parent;
+        healthBarRoot.SetAsLastSibling();
+
+        if (row.finalBossPhases != null)
+        {
+            row.nameText.fontSize = 21f;
+            row.hpText.fontSize = 16f;
+            SetTopAnchoredRect(row.nameText.rectTransform, new Vector2(400f, 34f), -18f);
+            SetTopAnchoredRect(row.hpText.rectTransform, new Vector2(320f, 26f), -54f);
+            SetTopAnchoredRect(healthBarRoot.GetComponent<RectTransform>(), new Vector2(380f, 16f), -88f);
+        }
+        else if (enemyDisplayName == "Sephiroth")
+        {
+            row.nameText.fontSize = 15f;
+            row.hpText.fontSize = 12f;
+            SetTopAnchoredRect(row.nameText.rectTransform, new Vector2(240f, 24f), -14f);
+            SetTopAnchoredRect(row.hpText.rectTransform, new Vector2(240f, 20f), -40f);
+            SetTopAnchoredRect(healthBarRoot.GetComponent<RectTransform>(), new Vector2(220f, 10f), -62f);
+        }
+        else
+        {
+            row.nameText.fontSize = 15f;
+            row.hpText.fontSize = 12f;
+            SetNormalizedRect(row.nameText.rectTransform, new Vector2(0f, 0.12f), new Vector2(1f, 0.23f));
+            SetNormalizedRect(row.hpText.rectTransform, new Vector2(0f, 0.045f), new Vector2(1f, 0.13f));
+            SetNormalizedRect(healthBarRoot.GetComponent<RectTransform>(), new Vector2(0.08f, 0.015f), new Vector2(0.92f, 0.045f));
+        }
+
+        Canvas canvas = healthBarRoot.GetComponent<Canvas>();
+        if (canvas == null)
+            canvas = healthBarRoot.gameObject.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 1;
+    }
+
+    private static void SetNormalizedRect(RectTransform rect, Vector2 anchorMin, Vector2 anchorMax)
+    {
+        rect.anchorMin = anchorMin;
+        rect.anchorMax = anchorMax;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = Vector2.zero;
+        rect.sizeDelta = Vector2.zero;
+    }
+
+    private static void SetTopAnchoredRect(RectTransform rect, Vector2 size, float offset)
+    {
+        rect.anchorMin = new Vector2(0.5f, 1f);
+        rect.anchorMax = new Vector2(0.5f, 1f);
+        rect.pivot = new Vector2(0.5f, 0f);
+        rect.anchoredPosition = new Vector2(0f, offset);
+        rect.sizeDelta = size;
+    }
+
+    private void SetEnemyArtwork(EnemyUI row, EnemyDefinition definition)
+    {
+        if (row.artworkInstance != null)
+            Destroy(row.artworkInstance);
+
+        row.artworkInstance = null;
+        row.artworkSource = null;
+        row.artworkRenderers = null;
+        row.finalBossPhases = null;
+        row.battleSprite.sprite = definition.Artwork;
+        row.battleSprite.enabled = row.battleSprite.sprite != null;
+        row.battleSprite.preserveAspect = row.battleSprite.sprite != null;
+
+        Animator stageAnimator = row.battleSpriteRoot.GetComponent<Animator>();
+        if (stageAnimator != null)
+        {
+            stageAnimator.runtimeAnimatorController =
+                definition.ArtworkObject == null ? definition.BattleAnimatorController : null;
+            stageAnimator.enabled = stageAnimator.runtimeAnimatorController != null;
+        }
+        else if (definition.ArtworkObject == null && definition.BattleAnimatorController != null)
+        {
+            stageAnimator = row.battleSpriteRoot.gameObject.AddComponent<Animator>();
+            stageAnimator.runtimeAnimatorController = definition.BattleAnimatorController;
+            stageAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        }
+
+        row.battleAnimator = stageAnimator;
+        if (definition.ArtworkObject == null)
+            return;
+
+        GameObject instance = Instantiate(definition.ArtworkObject, row.battleSpriteRoot, false);
+        instance.name = definition.ArtworkObject.name + " Battle Artwork";
+        instance.SetActive(true);
+        row.artworkInstance = instance;
+        row.finalBossPhases = instance.GetComponentInChildren<FinalBossPhases>(true);
+        row.artworkSource = instance.GetComponentInChildren<SpriteRenderer>(true);
+        row.artworkRenderers = instance.GetComponentsInChildren<SpriteRenderer>(true);
+        foreach (SpriteRenderer renderer in row.artworkRenderers)
+            renderer.enabled = false;
+
+        foreach (Collider2D collider in instance.GetComponentsInChildren<Collider2D>(true))
+            collider.enabled = false;
+        foreach (Collider collider in instance.GetComponentsInChildren<Collider>(true))
+            collider.enabled = false;
+
+        Animator artworkAnimator = instance.GetComponentInChildren<Animator>(true);
+        if (artworkAnimator == null && definition.BattleAnimatorController != null)
+            artworkAnimator = instance.AddComponent<Animator>();
+        if (artworkAnimator != null)
+        {
+            if (artworkAnimator.runtimeAnimatorController == null)
+                artworkAnimator.runtimeAnimatorController = definition.BattleAnimatorController;
+            artworkAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            artworkAnimator.enabled = artworkAnimator.runtimeAnimatorController != null;
+            row.battleAnimator = artworkAnimator;
         }
     }
 
@@ -1291,6 +1782,8 @@ public class BattleSystem : MonoBehaviour
             row.nameText.text = enemy.Definition.DisplayName;
             row.hpText.text = enemy.HP + " / " + enemy.Definition.MaxHP + " HP";
             SetGauge(row.hpFill, enemy.HP, enemy.Definition.MaxHP);
+            if (row.finalBossPhases != null)
+                row.finalBossPhases.SetBattleHealth(enemy.HP);
             row.nameText.color = enemy.HP > 0 ? Color.white : MutedColor;
             row.hpText.color = enemy.HP > 0 ? MutedColor : new Color(0.45f, 0.48f, 0.52f, 1f);
             if (row.battleSprite.enabled)

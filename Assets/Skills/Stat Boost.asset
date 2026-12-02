@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Stat Boost
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
   displayName: Stat Boost
-  mpCost: 10
+  mpCost: 5
   effect: 2
-  power: 300
+  power: 900

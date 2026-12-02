@@ -54,14 +54,14 @@ public sealed class NormalBattleTrigger : MonoBehaviour
         // Stop field movement while combat runs, then restore it when the battle closes.
         if (playerMove != null)
             playerMove.SetMovementPaused(true);
-        battleSystem.BattleClosed += StopBattleMusic;
+        battleSystem.BattleClosed += HandleBattleClosed;
         if (battleMusic != null)
         {
             battleMusic.Play();
         }
     }
 
-    private void StopBattleMusic()
+    private void HandleBattleClosed()
     {
         if (battleMusic != null)
             battleMusic.Stop();
@@ -69,6 +69,11 @@ public sealed class NormalBattleTrigger : MonoBehaviour
         if (playerMove != null)
             playerMove.SetMovementPaused(false);
 
-        battleSystem.BattleClosed -= StopBattleMusic;
+        bool wasVictory = battleSystem.LastBattleWasVictory;
+        battleSystem.BattleClosed -= HandleBattleClosed;
+        if (wasVictory)
+            Destroy(gameObject);
+        else
+            battleStarted = false;
     }
 }

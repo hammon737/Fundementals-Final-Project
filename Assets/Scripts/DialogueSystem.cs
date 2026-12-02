@@ -44,6 +44,17 @@ public class DialogueSystem : MonoBehaviour
 
 	public bool IsShowing => isShowing;
 
+	public void Close()
+	{
+		isShowing = false;
+		activeLines = null;
+		lineIndex = 0;
+		fullDialogueLine = string.Empty;
+		revealedCharacterCount = 0;
+		if (dialoguePanel != null)
+			dialoguePanel.SetActive(false);
+	}
+
 	private void Awake()
 	{
 		BuildUIIfNeeded();
@@ -76,6 +87,9 @@ public class DialogueSystem : MonoBehaviour
 	public void StartDialogue(DialogueLine[] lines)
 	{
 		if (lines == null || lines.Length == 0)
+			return;
+		BattleSystem battleSystem = FindAnyObjectByType<BattleSystem>();
+		if (battleSystem != null && battleSystem.IsBattleActive)
 			return;
 
 		BuildUIIfNeeded();

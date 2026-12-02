@@ -12,6 +12,7 @@ public sealed class CharacterDefinition : ScriptableObject
     [SerializeField, Min(0)] private int defensePower = 5;
     [SerializeField] private Sprite portrait;
     [SerializeField] private Sprite battleSprite;
+    [SerializeField] private RuntimeAnimatorController battleAnimatorController;
     [SerializeField] private SkillDefinition[] skills = Array.Empty<SkillDefinition>();
 
     public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
@@ -22,5 +23,6 @@ public sealed class CharacterDefinition : ScriptableObject
     public int DefensePower => Mathf.Max(0, defensePower);
     public Sprite Portrait => portrait;
     public Sprite BattleSprite => battleSprite;
+    public RuntimeAnimatorController BattleAnimatorController => battleAnimatorController;
     public SkillDefinition[] Skills => skills ?? Array.Empty<SkillDefinition>();
 }

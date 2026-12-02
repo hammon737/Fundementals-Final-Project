@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Dragon Fang
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
   displayName: Dragon Fang
-  mpCost: 150
+  mpCost: 40
   effect: 1
-  power: 350
+  power: 1050
