@@ -153,3 +153,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwitchLevels
   levelLoadDelay: 1
+  basic: 1
+  secret: 0

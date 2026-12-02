@@ -80,6 +80,7 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
+
     public void LoadTitleScreen()
     {
         SceneManager.LoadScene("TitleScreen");
