@@ -227,12 +227,12 @@ TextureImporter:
       name: Green char (1)_0
       rect:
         serializedVersion: 2
-        x: 125
-        y: 3671
-        width: 92
-        height: 227
+        x: 0
+        y: 3600
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -249,12 +249,12 @@ TextureImporter:
       name: Green char (1)_1
       rect:
         serializedVersion: 2
-        x: 845
-        y: 3671
-        width: 92
-        height: 227
+        x: 720
+        y: 3600
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -271,12 +271,12 @@ TextureImporter:
       name: Green char (1)_2
       rect:
         serializedVersion: 2
-        x: 1565
-        y: 3671
-        width: 92
-        height: 227
+        x: 1440
+        y: 3600
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -293,12 +293,12 @@ TextureImporter:
       name: Green char (1)_3
       rect:
         serializedVersion: 2
-        x: 2285
-        y: 3671
-        width: 92
-        height: 227
+        x: 2160
+        y: 3600
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -315,12 +315,12 @@ TextureImporter:
       name: Green char (1)_4
       rect:
         serializedVersion: 2
-        x: 3005
-        y: 3671
-        width: 101
-        height: 227
+        x: 2880
+        y: 3600
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -337,12 +337,12 @@ TextureImporter:
       name: Green char (1)_5
       rect:
         serializedVersion: 2
-        x: 134
-        y: 2951
-        width: 92
-        height: 218
+        x: 0
+        y: 2880
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -359,12 +359,12 @@ TextureImporter:
       name: Green char (1)_6
       rect:
         serializedVersion: 2
-        x: 845
-        y: 2951
-        width: 101
-        height: 227
+        x: 720
+        y: 2880
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -381,12 +381,12 @@ TextureImporter:
       name: Green char (1)_7
       rect:
         serializedVersion: 2
-        x: 1565
-        y: 2951
-        width: 101
-        height: 218
+        x: 1440
+        y: 2880
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -403,12 +403,12 @@ TextureImporter:
       name: Green char (1)_8
       rect:
         serializedVersion: 2
-        x: 2285
-        y: 2951
-        width: 92
-        height: 218
+        x: 2160
+        y: 2880
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -425,12 +425,12 @@ TextureImporter:
       name: Green char (1)_9
       rect:
         serializedVersion: 2
-        x: 3005
-        y: 2951
-        width: 92
-        height: 218
+        x: 2880
+        y: 2880
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -447,12 +447,12 @@ TextureImporter:
       name: Green char (1)_10
       rect:
         serializedVersion: 2
-        x: 125
-        y: 2231
-        width: 92
-        height: 218
+        x: 0
+        y: 2160
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -469,12 +469,12 @@ TextureImporter:
       name: Green char (1)_11
       rect:
         serializedVersion: 2
-        x: 845
-        y: 2231
-        width: 92
-        height: 209
+        x: 720
+        y: 2160
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -491,12 +491,12 @@ TextureImporter:
       name: Green char (1)_12
       rect:
         serializedVersion: 2
-        x: 944
-        y: 2294
-        width: 20
-        height: 29
+        x: 1440
+        y: 2160
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -513,12 +513,12 @@ TextureImporter:
       name: Green char (1)_13
       rect:
         serializedVersion: 2
-        x: 1565
-        y: 2231
-        width: 119
-        height: 218
+        x: 2160
+        y: 2160
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -535,12 +535,12 @@ TextureImporter:
       name: Green char (1)_14
       rect:
         serializedVersion: 2
-        x: 1682
-        y: 2294
-        width: 29
-        height: 56
+        x: 2880
+        y: 2160
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -557,12 +557,12 @@ TextureImporter:
       name: Green char (1)_15
       rect:
         serializedVersion: 2
-        x: 2276
-        y: 2231
-        width: 146
-        height: 218
+        x: 0
+        y: 1440
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -579,12 +579,12 @@ TextureImporter:
       name: Green char (1)_16
       rect:
         serializedVersion: 2
-        x: 2420
-        y: 2285
-        width: 47
-        height: 83
+        x: 720
+        y: 1440
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -601,12 +601,12 @@ TextureImporter:
       name: Green char (1)_17
       rect:
         serializedVersion: 2
-        x: 2987
-        y: 2231
-        width: 164
-        height: 218
+        x: 1440
+        y: 1440
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -623,12 +623,12 @@ TextureImporter:
       name: Green char (1)_18
       rect:
         serializedVersion: 2
-        x: 3158
-        y: 2267
-        width: 65
-        height: 128
+        x: 2160
+        y: 1440
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -645,12 +645,12 @@ TextureImporter:
       name: Green char (1)_19
       rect:
         serializedVersion: 2
-        x: 116
-        y: 1511
-        width: 128
-        height: 218
+        x: 2880
+        y: 1440
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -667,12 +667,12 @@ TextureImporter:
       name: Green char (1)_20
       rect:
         serializedVersion: 2
-        x: 323
-        y: 1529
-        width: 83
-        height: 164
+        x: 0
+        y: 720
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -689,12 +689,12 @@ TextureImporter:
       name: Green char (1)_21
       rect:
         serializedVersion: 2
-        x: 854
-        y: 1511
-        width: 101
-        height: 218
+        x: 720
+        y: 720
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -711,12 +711,12 @@ TextureImporter:
       name: Green char (1)_22
       rect:
         serializedVersion: 2
-        x: 1079
-        y: 1457
-        width: 137
-        height: 308
+        x: 1440
+        y: 720
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -733,12 +733,12 @@ TextureImporter:
       name: Green char (1)_23
       rect:
         serializedVersion: 2
-        x: 1583
-        y: 1511
-        width: 92
-        height: 218
+        x: 2160
+        y: 720
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -755,12 +755,12 @@ TextureImporter:
       name: Green char (1)_24
       rect:
         serializedVersion: 2
-        x: 1853
-        y: 1439
-        width: 164
-        height: 344
+        x: 2880
+        y: 720
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -777,12 +777,12 @@ TextureImporter:
       name: Green char (1)_25
       rect:
         serializedVersion: 2
-        x: 2285
-        y: 1511
-        width: 92
-        height: 218
+        x: 0
+        y: 0
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -799,12 +799,12 @@ TextureImporter:
       name: Green char (1)_26
       rect:
         serializedVersion: 2
-        x: 2708
-        y: 1475
-        width: 101
-        height: 254
+        x: 720
+        y: 0
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -821,12 +821,12 @@ TextureImporter:
       name: Green char (1)_27
       rect:
         serializedVersion: 2
-        x: 3014
-        y: 1511
-        width: 92
-        height: 218
+        x: 1440
+        y: 0
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -843,12 +843,12 @@ TextureImporter:
       name: Green char (1)_28
       rect:
         serializedVersion: 2
-        x: 3536
-        y: 1511
-        width: 56
-        height: 164
+        x: 2160
+        y: 0
+        width: 720
+        height: 720
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -861,209 +861,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Green char (1)_29
-      rect:
-        serializedVersion: 2
-        x: 125
-        y: 791
-        width: 101
-        height: 227
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3cfe99321f5536a40800000000000000
-      internalID: 5360222475673792451
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Green char (1)_30
-      rect:
-        serializedVersion: 2
-        x: 845
-        y: 791
-        width: 101
-        height: 218
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fdeb5378587f24770800000000000000
-      internalID: 8593703191847485151
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Green char (1)_31
-      rect:
-        serializedVersion: 2
-        x: 1565
-        y: 791
-        width: 101
-        height: 227
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9fbca1394bb1f0560800000000000000
-      internalID: 7282069584857451513
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Green char (1)_32
-      rect:
-        serializedVersion: 2
-        x: 2294
-        y: 791
-        width: 92
-        height: 218
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7b8cd2286c54626e0800000000000000
-      internalID: -1862724676981241673
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Green char (1)_33
-      rect:
-        serializedVersion: 2
-        x: 3005
-        y: 791
-        width: 101
-        height: 227
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eb19c79154b0a92c0800000000000000
-      internalID: -4424211292529847874
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Green char (1)_34
-      rect:
-        serializedVersion: 2
-        x: 125
-        y: 71
-        width: 92
-        height: 227
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 453bc7bec76526270800000000000000
-      internalID: 8242245362568180564
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Green char (1)_35
-      rect:
-        serializedVersion: 2
-        x: 845
-        y: 71
-        width: 92
-        height: 227
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5b45a5359b879c540800000000000000
-      internalID: 5028683196298581173
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Green char (1)_36
-      rect:
-        serializedVersion: 2
-        x: 1565
-        y: 71
-        width: 92
-        height: 227
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 615e95586b545cd50800000000000000
-      internalID: 6756883466162922774
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Green char (1)_37
-      rect:
-        serializedVersion: 2
-        x: 2285
-        y: 71
-        width: 92
-        height: 227
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d10b5bee1be93a860800000000000000
-      internalID: 7540044688199626781
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a8d4a96e1975e5b4e9fb96d2979e03ed
     internalID: 0
     vertices: []
     indices: 
@@ -1071,7 +873,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":6.0},"gridSpriteSize":{"x":720.0,"y":720.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Green char (1)_0: 2811972580448770403
       Green char (1)_1: 8305432708028357580
@@ -1095,16 +899,7 @@ TextureImporter:
       Green char (1)_26: -6605261456513339188
       Green char (1)_27: -1959581883814674011
       Green char (1)_28: -3380563750200014084
-      Green char (1)_29: 5360222475673792451
       Green char (1)_3: 6565896374051775159
-      Green char (1)_30: 8593703191847485151
-      Green char (1)_31: 7282069584857451513
-      Green char (1)_32: -1862724676981241673
-      Green char (1)_33: -4424211292529847874
-      Green char (1)_34: 8242245362568180564
-      Green char (1)_35: 5028683196298581173
-      Green char (1)_36: 6756883466162922774
-      Green char (1)_37: 7540044688199626781
       Green char (1)_4: 5635222957346093263
       Green char (1)_5: -8931322956647510241
       Green char (1)_6: 8805463665511655590
