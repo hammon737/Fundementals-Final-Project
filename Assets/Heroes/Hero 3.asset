@@ -19,11 +19,7 @@ MonoBehaviour:
   defensePower: 650
   portrait: {fileID: 0}
   battleSprite: {fileID: 6669482681758820343, guid: a92fa360ed75e2a41b00139bf34cde7a, type: 3}
-<<<<<<< Updated upstream
-  battleAnimatorController: {fileID: 9100000, guid: 2ec2ae3157d16aa4b953b88d9689af2a, type: 2}
-=======
   battleAnimatorController: {fileID: 9100000, guid: a45961a61a8eba64398fe2c0da761eb3, type: 2}
->>>>>>> Stashed changes
   skills:
   - {fileID: 11400000, guid: 6044e4800d0e439697b70925075aa096, type: 2}
   - {fileID: 11400000, guid: e04844b301ca4b46a313b2ae8015f11f, type: 2}

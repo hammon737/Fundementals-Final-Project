@@ -6,10 +6,10 @@ using UnityEngine.SceneManagement;
 public class SwitchLevels : MonoBehaviour
 {
     [SerializeField] float levelLoadDelay = 1f;
+    [SerializeField] private string sceneName = string.Empty;
 
     void OnTriggerEnter2D(Collider2D other)
     {
-<<<<<<< Updated upstream
         // Match the trigger object's tag, then require the collider to belong to the player.
         if (CompareTag(other.tag))
         {
@@ -25,26 +25,14 @@ public class SwitchLevels : MonoBehaviour
                     return;
                 }
 
-                SceneManager.LoadScene(destination);
+                StartCoroutine(LoadNextLevel(destination));
             }
         }
-=======
-        StartCoroutine(LoadNextLevel());
->>>>>>> Stashed changes
     }
 
-    IEnumerator LoadNextLevel()
+    IEnumerator LoadNextLevel(string destination)
     {
         yield return new WaitForSecondsRealtime(levelLoadDelay);
-        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        int nextSceneIndex = currentSceneIndex + 1;
-
-        if (nextSceneIndex == SceneManager.sceneCountInBuildSettings)
-        {
-            nextSceneIndex = 0;
-        }
-
-        SceneManager.LoadScene(nextSceneIndex);
+        SceneManager.LoadScene(destination);
     }
-
 }
