@@ -283270,6 +283270,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2401240270577270839, guid: c5ba2eb4216474548943d35068bef283, type: 3}
+      propertyPath: basic
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401240270577270839, guid: c5ba2eb4216474548943d35068bef283, type: 3}
+      propertyPath: secret
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2853854930436106508, guid: c5ba2eb4216474548943d35068bef283, type: 3}
       propertyPath: m_LocalScale.y
       value: 2.4006617
@@ -283317,6 +283325,10 @@ PrefabInstance:
     - target: {fileID: 5613999840815186007, guid: c5ba2eb4216474548943d35068bef283, type: 3}
       propertyPath: m_Name
       value: Level Transition (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5613999840815186007, guid: c5ba2eb4216474548943d35068bef283, type: 3}
+      propertyPath: m_TagString
+      value: Special
       objectReference: {fileID: 0}
     - target: {fileID: 5998439817617833523, guid: c5ba2eb4216474548943d35068bef283, type: 3}
       propertyPath: m_Enabled
@@ -283423,6 +283435,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2401240270577270839, guid: c5ba2eb4216474548943d35068bef283, type: 3}
+      propertyPath: basic
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2401240270577270839, guid: c5ba2eb4216474548943d35068bef283, type: 3}
+      propertyPath: finale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2401240270577270839, guid: c5ba2eb4216474548943d35068bef283, type: 3}
       propertyPath: sceneName
       value: Final Boss Encounter

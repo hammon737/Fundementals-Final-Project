@@ -26,4 +26,7 @@ MonoBehaviour:
   skills:
   - {fileID: 11400000, guid: 77ff10c158404dd7b267e6b2ada5919c, type: 2}
   - {fileID: 11400000, guid: e483f0b9b43d40eabb7ea6d4c643fd76, type: 2}
-  possibleDrops: []
+  possibleDrops:
+  - {fileID: 11400000, guid: 8e3a278715d322e4ba3356c6220ec8bc, type: 2}
+  - {fileID: 11400000, guid: 99213b588dfbc8145a6c0c6d62c1dc8f, type: 2}
+  - {fileID: 11400000, guid: 6d2342bced68424eb2ebb0d234f9a230, type: 2}

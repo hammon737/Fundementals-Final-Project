@@ -21,6 +21,7 @@ public class GameState : MonoBehaviour
     public IReadOnlyList<PartyMemberState> Party => party;
     public IReadOnlyList<InventoryStack> Inventory => inventory;
     public int Gold => gold;
+    public event Action InventoryChanged;
 
     private void Awake()
     {
@@ -35,6 +36,8 @@ public class GameState : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         if (party.Count == 0)
             StartNewGame();
+        else if (inventory.Count == 0)
+            AddStartingItems();
     }
 
     private void OnDestroy()
@@ -58,6 +61,12 @@ public class GameState : MonoBehaviour
         if (party.Count == 0)
             Debug.LogWarning("GameState has no starting characters. Assign CharacterDefinition assets to its battle party.", this);
 
+        AddStartingItems();
+        InventoryChanged?.Invoke();
+    }
+
+    private void AddStartingItems()
+    {
         foreach (ItemDefinition item in startingItems ?? Array.Empty<ItemDefinition>())
         {
             if (item != null && startingItemQuantity > 0)
@@ -86,6 +95,7 @@ public class GameState : MonoBehaviour
             inventory.Add(new InventoryStack(item, quantity));
         else
             stack.Quantity += quantity;
+        InventoryChanged?.Invoke();
     }
 
     public bool TryUseItem(ItemDefinition item, int partyMemberIndex)
@@ -143,6 +153,7 @@ public class GameState : MonoBehaviour
         stack.Quantity -= quantity;
         if (stack.Quantity == 0)
             inventory.Remove(stack);
+        InventoryChanged?.Invoke();
         return true;
     }
 

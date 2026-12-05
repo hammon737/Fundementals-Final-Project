@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2532431211235509623}
   - component: {fileID: 7733452248230055076}
   - component: {fileID: 1484741635108800255}
+  - component: {fileID: 6409123014703340001}
   m_Layer: 0
   m_Name: BattleSystemAndGameState
   m_TagString: Untagged
@@ -70,8 +71,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 29b6415e8b3b86e42839213c1ce4ea9f, type: 2}
   - {fileID: 11400000, guid: 9b7860c4d0075454dae6fff518403de9, type: 2}
   startingGold: 100
-  startingItems: []
-  startingItemQuantity: 3
+  startingItems:
+  - {fileID: 11400000, guid: 8e3a278715d322e4ba3356c6220ec8bc, type: 2}
+  - {fileID: 11400000, guid: c3c3a869b40c4e83a9eb111b4f32698f, type: 2}
+  - {fileID: 11400000, guid: 99213b588dfbc8145a6c0c6d62c1dc8f, type: 2}
+  startingItemQuantity: 2
   party:
   - character: {fileID: 11400000, guid: 700559a082a0d20429821d0cd6a9d5ca, type: 2}
     level: 50
@@ -95,3 +99,17 @@ MonoBehaviour:
     currentMP: 650
   inventory: []
   gold: 0
+--- !u!114 &6409123014703340001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1914946764743837806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6874efeebb42b88ebee4133bd24787, type: 3}
+  m_Name: InventoryBagUI
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryBagUI
+  battleSystem: {fileID: 7733452248230055076}
+  font: {fileID: 11400000, guid: 98501594b152f95489e9e2f1a4dcab73, type: 2}

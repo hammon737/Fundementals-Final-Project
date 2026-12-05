@@ -164,7 +164,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72957e83cf7a4923b3addadc7139e8dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreditsRoll
-  creditsText: 'PARALLAX NYXIS
+  creditsText: '
+
+
+
+    PARALLAX NYXIS
 
     CITA-212 Final Project
 
@@ -261,6 +265,7 @@ MonoBehaviour:
   scrollSpeed: 59.9
   postRollPause: 2
   fontSize: 42
+  creditsFont: {fileID: 0}
   titleSceneName: MainMenu
 --- !u!82 &100003
 AudioSource:

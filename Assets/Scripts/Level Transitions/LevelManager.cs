@@ -86,6 +86,11 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene("TitleScreen");
     }
 
+    public void LoadCredits()
+    {
+        StartCoroutine(WaitAndLoad("Credits", 1f));
+    }
+
     public void QuitGame()
     {
         Debug.Log("Quitting game...");

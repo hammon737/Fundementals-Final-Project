@@ -24,4 +24,8 @@ MonoBehaviour:
   battleAnimatorController: {fileID: 0}
   enemySkillUseChance: 0.35
   skills: []
-  possibleDrops: []
+  possibleDrops:
+  - {fileID: 11400000, guid: c3c3a869b40c4e83a9eb111b4f32698f, type: 2}
+  - {fileID: 11400000, guid: 2d3edd906eca46c4b3bc57409cb8b03b, type: 2}
+  - {fileID: 11400000, guid: efd7e730ea324cfbbc3b4984aa2015e6, type: 2}
+  - {fileID: 11400000, guid: fd8a9053083840d586d5c4d8b9d95041, type: 2}

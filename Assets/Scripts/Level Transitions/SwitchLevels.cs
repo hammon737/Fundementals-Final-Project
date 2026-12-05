@@ -11,7 +11,7 @@ public class SwitchLevels : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (basic = true)
+        if (basic == true)
         {
             if (other.CompareTag("Player"))
             {
@@ -19,14 +19,14 @@ public class SwitchLevels : MonoBehaviour
             }
 
         }
-        else if (secret = true)
+        else if (secret == true)
         {
             if (other.CompareTag("Player"))
             {
                 StartCoroutine(LoadSecretBoss());
             }
         }
-        else if (finale = true)
+        else if (finale == true)
         {
             if (other.CompareTag("Player"))
             {

@@ -624,6 +624,7 @@ public class BattleSystem : MonoBehaviour
             // Only victories grant rewards; each possible drop is rolled independently.
             int experience = 0;
             int gold = 0;
+            List<string> droppedItems = new List<string>();
             foreach (EnemyState enemy in enemies)
             {
                 experience += enemy.Definition.ExperienceReward;
@@ -631,12 +632,18 @@ public class BattleSystem : MonoBehaviour
                 foreach (ItemDefinition drop in enemy.Definition.PossibleDrops)
                 {
                     if (drop != null && Random.value < 0.25f)
+                    {
                         gameState.AddItem(drop);
+                        droppedItems.Add(drop.DisplayName);
+                    }
                 }
             }
             gameState.AwardExperience(experience);
             gameState.AddGold(gold);
-            SetMessage("Victory! Gained " + experience + " EXP and " + gold + " gold.");
+            string rewardMessage = "Victory! Gained " + experience + " EXP and " + gold + " gold.";
+            if (droppedItems.Count > 0)
+                rewardMessage += "\nItem bag: " + string.Join(", ", droppedItems);
+            SetMessage(rewardMessage);
         }
         else
         {
