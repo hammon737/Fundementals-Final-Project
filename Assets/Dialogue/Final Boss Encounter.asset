@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   entries:
   - speaker: Ren
-    text: So... you're the Malevolence
+    text: So... you're the Malevolence...!
     portrait: {fileID: 0}
   - speaker: Malevolence
     text: YOU HAVE REACHED ME AT LAST, ONE OF EVOLUTION.

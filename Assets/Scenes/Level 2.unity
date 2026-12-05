@@ -99184,11 +99184,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4410195006671617297, guid: accede7e05dfd974da6a58476b60ade5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.94199
+      value: -5.3529587
       objectReference: {fileID: 0}
     - target: {fileID: 4410195006671617297, guid: accede7e05dfd974da6a58476b60ade5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0045394897
+      value: -0.0038499832
       objectReference: {fileID: 0}
     - target: {fileID: 4410195006671617297, guid: accede7e05dfd974da6a58476b60ade5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -99877,7 +99877,7 @@ Transform:
   m_GameObject: {fileID: 1541444108}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22.35801, y: 11.0045395, z: -10}
+  m_LocalPosition: {x: -20.94704, y: 11.00385, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -101698,6 +101698,10 @@ PrefabInstance:
     - target: {fileID: 5613999840815186007, guid: c5ba2eb4216474548943d35068bef283, type: 3}
       propertyPath: m_Name
       value: Level Transition
+      objectReference: {fileID: 0}
+    - target: {fileID: 5998439817617833523, guid: c5ba2eb4216474548943d35068bef283, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
