@@ -99420,20 +99420,20 @@ PrefabInstance:
       objectReference: {fileID: 1019305427787627315, guid: d9ab8e1b62fdd2444b816619e006999a, type: 3}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: encounterEnemies.Array.size
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: e619b662f82f5b24ab9b07b36d2b1d5f, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 15bf4c17178774e4a8e54da9c97c6769, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: f70cf1bc8e04a51458c1ddcc03e9b051, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[3]'
       value: 

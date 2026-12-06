@@ -642,7 +642,7 @@ public class BattleSystem : MonoBehaviour
             gameState.AddGold(gold);
             string rewardMessage = "Victory! Gained " + experience + " EXP and " + gold + " gold.";
             if (droppedItems.Count > 0)
-                rewardMessage += "\nItem bag: " + string.Join(", ", droppedItems);
+                rewardMessage += "\nAdded to inventory: " + string.Join(", ", droppedItems);
             SetMessage(rewardMessage);
         }
         else

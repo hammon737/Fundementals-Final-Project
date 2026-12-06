@@ -282728,6 +282728,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 230465876}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
+      propertyPath: battleSystem
+      value: 
+      objectReference: {fileID: 1506028701}
+    - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: battleRoomBackground
       value: 
       objectReference: {fileID: 3324371521546485205, guid: 9f7c2df97a244c24b8b20df1cc34c2f2, type: 3}
@@ -282742,7 +282746,7 @@ PrefabInstance:
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 44111c3ccd7b3fd4ea1606ed2ae6bab3, type: 2}
+      objectReference: {fileID: 11400000, guid: b2870012b375dae4988169490fc191a3, type: 2}
     - target: {fileID: -4427642635512022579, guid: 17ae29d3b71900e43b6a14646630bc09, type: 3}
       propertyPath: 'encounterEnemies.Array.data[2]'
       value: 

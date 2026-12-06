@@ -19,7 +19,7 @@ MonoBehaviour:
   experienceReward: 250
   goldReward: 150
   artworkObject: {fileID: 0}
-  artwork: {fileID: -7977397856752166839, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  artwork: {fileID: -6874462015929579341, guid: 23cbcb2c6c4141e4b9385a973dcf3d52, type: 3}
   battleSpriteScale: 1.5
   battleAnimatorController: {fileID: 0}
   enemySkillUseChance: 0.35
