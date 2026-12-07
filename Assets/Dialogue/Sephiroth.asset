@@ -15,35 +15,35 @@ MonoBehaviour:
   entries:
   - speaker: Ren
     text: Where- where is this...?
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Benevolent One
     text: H-Hey... all four of you need to get out of there, NOW!
     portrait: {fileID: 0}
   - speaker: Rio
     text: What're you on about, man?! Why're you so scared all of a sudden?! Ain't
       you a god?!
-    portrait: {fileID: 0}
+    portrait: {fileID: 1064983608440181949, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Benevolent One
     text: S-Seriously...! ALL OF YOU NEED TO GO, RIGHT N-
     portrait: {fileID: 0}
   - speaker: Sephiroth
     text: This is not where I originate... so my hunch was correct.
-    portrait: {fileID: 0}
+    portrait: {fileID: 7399712131355799034, guid: f3e719531e1b70a4299a1107a195fe7f, type: 3}
   - speaker: Maya
     text: Urk- Wh-Who is that...?! Their magic... it's so oppressive, I'm struggling
       to stand...!
-    portrait: {fileID: 0}
+    portrait: {fileID: 2658767857252417990, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Benevolent One
     text: He found us... damn it all. All of you need to stand ready for battle,
       right now.
     portrait: {fileID: 0}
   - speaker: Kiri
     text: W-Who is he?!
-    portrait: {fileID: 0}
+    portrait: {fileID: -3484293881461761212, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Ren
     text: He feels... so much different from anyone else we've managed to defeat
       thus far. He's- a whole different type of beast.
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Benevolent One
     text: In a world where memories flow as would a river... he took form.
     portrait: {fileID: 0}
@@ -55,14 +55,14 @@ MonoBehaviour:
     portrait: {fileID: 0}
   - speaker: Sephiroth
     text: Your awareness of me is flattering.
-    portrait: {fileID: 0}
+    portrait: {fileID: 7399712131355799034, guid: f3e719531e1b70a4299a1107a195fe7f, type: 3}
   - speaker: Sephiroth
     text: Show me your strength, all of you...
-    portrait: {fileID: 0}
+    portrait: {fileID: 7399712131355799034, guid: f3e719531e1b70a4299a1107a195fe7f, type: 3}
   - speaker: Sephiroth
     text: If you wish to see your journey, your battle for your right to exist, to
       its completion...
-    portrait: {fileID: 0}
+    portrait: {fileID: 7399712131355799034, guid: f3e719531e1b70a4299a1107a195fe7f, type: 3}
   - speaker: Sephiroth
     text: Then strike me down where I stand.
-    portrait: {fileID: 0}
+    portrait: {fileID: 7399712131355799034, guid: f3e719531e1b70a4299a1107a195fe7f, type: 3}

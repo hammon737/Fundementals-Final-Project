@@ -13,58 +13,58 @@ MonoBehaviour:
   m_Name: Glazer Second Encounter
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   entries:
-  - speaker: ???
+  - speaker: Ambrose
     text: The first gate has been passed. Are you lot brainless? What you're doing
       is walking towards your own deaths.
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
   - speaker: Ren
     text: Even so... why would we stand around and just- let this happen?! We have
       the ability, the chance to change our future...
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Ren
     text: So that's exactly what we're gonna try to do!
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
+  - speaker: Ambrose
     text: Your heart shines bright.
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  - speaker: Ambrose
     text: You allow the light of your hope to rain down on those around you, and
       propel them upwards.
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  - speaker: Ambrose
     text: It's admirable. Yet... will it truly get you anywhere?
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
   - speaker: Rio
     text: 'Jeez, is talking like some mystery author all you ever do?! Let us do
       our damn thing! '
-    portrait: {fileID: 0}
+    portrait: {fileID: 1064983608440181949, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Maya
-    text: It is irritating to hear your ramblings at every step, ???. Let us through
-      already...
-    portrait: {fileID: 0}
-  - speaker: ???
+    text: It is irritating to hear your ramblings at every step, Ambrose. Let us
+      through already...
+    portrait: {fileID: 2658767857252417990, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
+  - speaker: Ambrose
     text: I refuse. My master's plan will not be overwritten by children who know
       nothing of the world around them.
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
   - speaker: Benevolent One
     text: Alright... I think we're all done hearin' this guy talk his head off. We're
       almost there... BREAK THROUGH!
     portrait: {fileID: 0}
   - speaker: Ren
     text: Right! We need to win!
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
+  - speaker: Ambrose
     text: You make a mistake...
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  - speaker: Ambrose
     text: You mistake my warning for a threat...
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
   - speaker: Ren
     text: SHUT IT!
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Kiri
     text: W-We're gonna keep moving forward, no matter what!
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: -3484293881461761212, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
+  - speaker: Ambrose
     text: Show me that your hope... is more than a story you tell yourselves, then!
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}

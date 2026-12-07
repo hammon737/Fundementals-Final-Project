@@ -15,17 +15,17 @@ MonoBehaviour:
   entries:
   - speaker: Rio
     text: We've been walking for so loooooong... can't we take a break!
-    portrait: {fileID: 0}
+    portrait: {fileID: 1064983608440181949, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Kiri
     text: Rio! W-We can't now... seriously- too many people are counting on us!
-    portrait: {fileID: 0}
+    portrait: {fileID: -3484293881461761212, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Ren
     text: Yeah... plus, this place is sprawling with the Malevolence's cronies. We
       can't just- sit down and relax!
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Maya
     text: ...Unfortunately.
-    portrait: {fileID: 0}
+    portrait: {fileID: 2658767857252417990, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Benevolent One
     text: Catch your breath as much as you can while we move forward... we don't
       have much walking left to do anyway.

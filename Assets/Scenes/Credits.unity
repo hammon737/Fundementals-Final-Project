@@ -164,104 +164,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72957e83cf7a4923b3addadc7139e8dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreditsRoll
-  creditsText: '
-
-
-
-    PARALLAX NYXIS
-
-    CITA-212 Final Project
-
-
-    BG Art
-
-    Morgan
-    Hammond
-
-
-    Main Story Scenario
-
-    Anthony Sloat, Morgan Hammond
-
-
-    Character
-    Writing
-
-    Anthony Sloat
-
-
-    Party Design
-
-    Morgan Hammond
-
-
-    Enemy
-    Design
-
-    Morgan Hammond
-
-
-    Battle System/Scaling
-
-    Anthony Sloat
-
-
-    Overworld
-    Interaction/Movement
-
-    Morgan Hammond
-
-
-    Inventory System
-
-    Morgan Hammond
-    + Anthony Sloat
-
-
-    Dialogue System
-
-    Anthony Sloat
-
-
-    UI
-
-    Morgan
-    Hammond, Anthony Sloat
-
-
-    Animations
-
-    Morgan Hammond
-
-
-    Scriptable
-    Objects
-
-    Anthony Sloat, Morgan Hammond
-
-
-    Audio
-
-    All free-use audio
-    from opengameart.org + One-Winged Angel composed by Nobuo Uematsu
-
-
-    Special
-    Thanks
-
-    Tyler in specific
-
-    The Fortnite Pirate Token
-
-    SQUARE ENIX
-
-    The
-    Dr. Pepper that got me through writing these credits
-
-
-    THANK YOU FOR PLAYING!
-
-'
+  creditsText: "\n\n\nPARALLAX NYXIS\nCITA-212 Final Project\n\nBG Art\nMorgan Hammond\n\nMain
+    Story Scenario\nAnthony Sloat, Morgan Hammond\n\nCharacter Writing\nAnthony Sloat\n\nParty
+    Design\nMorgan Hammond\n\nEnemy Design\nMorgan Hammond\n\nBattle System/Scaling\nAnthony
+    Sloat\n\nOverworld Interaction/Movement\nMorgan Hammond\n\nInventory System\nMorgan
+    Hammond, Anthony Sloat\n\nDialogue System\nAnthony Sloat\n\nUI\nMorgan Hammond,
+    Anthony Sloat\n\nAnimations\nMorgan Hammond\n\nScriptable Objects\nAnthony Sloat,
+    Morgan Hammond\n\nAudio\nFree-use audio from opengameart.org \nSOUND AIRYLUVS
+    by ISAo\r\nOne-Winged Angel composed by Nobuo Uematsu\n\nSpecial Thanks\nTyler
+    in specific\nThe Fortnite Pirate Token\nSQUARE ENIX\nThe Dr. Pepper that got
+    me through writing these credits\n\nTHANK YOU FOR PLAYING!\n"
   scrollSpeed: 59.9
   postRollPause: 2
   fontSize: 42

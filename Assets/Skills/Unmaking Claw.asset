@@ -15,4 +15,5 @@ MonoBehaviour:
   displayName: Unmaking Claw
   mpCost: 150
   effect: 3
-  power: 750
+  power: 760
+  enemySelectionWeight: 1

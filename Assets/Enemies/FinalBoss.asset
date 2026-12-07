@@ -20,9 +20,9 @@ MonoBehaviour:
   goldReward: 5
   artworkObject: {fileID: 5551540379813157297, guid: 0e7980333208d7e49b12776d12642f69, type: 3}
   artwork: {fileID: 6168148654558503887, guid: bb26036978cf1a74188e7dbc0fc58227, type: 3}
-  battleSpriteScale: 5.98
+  battleSpriteScale: 5.25
   battleAnimatorController: {fileID: 9100000, guid: 92ccc68bd1a8f1f47bb63846d70978e3, type: 2}
-  enemySkillUseChance: 0.6
+  enemySkillUseChance: 0.742
   skills:
   - {fileID: 11400000, guid: b181a67313734fc1baa89aa876c14387, type: 2}
   - {fileID: 11400000, guid: ea9131297c99479fa34f383f8dbca760, type: 2}

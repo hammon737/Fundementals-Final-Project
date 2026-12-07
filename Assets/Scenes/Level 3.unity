@@ -38836,67 +38836,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!1001 &110582494
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4234931279214007638, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_Name
-      value: Battle Trigger
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.8448
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.18766
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975487949493796245, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8943109525174760203, guid: 9977c8397357c65418395f085f406e85, type: 3}
-      propertyPath: battleSystem
-      value: 
-      objectReference: {fileID: 1506028701}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9977c8397357c65418395f085f406e85, type: 3}
 --- !u!1 &141363614
 GameObject:
   m_ObjectHideFlags: 0
@@ -39215,6 +39154,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!61 &377165523
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -39443,6 +39383,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!61 &544009856
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -53651,6 +53592,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!61 &910000204
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -53747,6 +53689,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!61 &912378669
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -53797,6 +53740,68 @@ BoxCollider2D:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4410195006671617297, guid: accede7e05dfd974da6a58476b60ade5, type: 3}
   m_PrefabInstance: {fileID: 496621749}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &948369196
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1793085577569427130, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_Name
+      value: AudioSourceForSP
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -34.82404
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -21.16786
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+--- !u!82 &948369197 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 3853903358959606708, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+  m_PrefabInstance: {fileID: 948369196}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &971340290
 PrefabInstance:
@@ -275868,6 +275873,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!61 &1192898614
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -276155,6 +276161,7 @@ MonoBehaviour:
   startOnEnter: 1
   battleEnemies:
   - {fileID: 11400000, guid: a0d48d13709e4d7ebc3232dc7cb047be, type: 2}
+  battleMusic: {fileID: 948369197}
 --- !u!61 &1301654469
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -277057,6 +277064,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!61 &1698690160
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -282850,6 +282858,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!61 &1880530968
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -283158,6 +283167,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!61 &2028113779
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -283515,7 +283525,6 @@ SceneRoots:
   - {fileID: 1541444111}
   - {fileID: 1675672913}
   - {fileID: 1944023378}
-  - {fileID: 110582494}
   - {fileID: 1506028700}
   - {fileID: 230465878}
   - {fileID: 796676038}
@@ -283527,3 +283536,4 @@ SceneRoots:
   - {fileID: 1974176205}
   - {fileID: 68263339}
   - {fileID: 2036308465}
+  - {fileID: 948369196}

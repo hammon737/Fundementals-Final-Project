@@ -15,4 +15,5 @@ MonoBehaviour:
   displayName: Rift Pulse
   mpCost: 0
   effect: 4
-  power: 170
+  power: 230
+  enemySelectionWeight: 1

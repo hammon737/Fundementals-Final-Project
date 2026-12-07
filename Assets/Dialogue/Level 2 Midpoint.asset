@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   entries:
   - speaker: Kiri
-    text: I... keep thinking about what ??? said. He sounded- way too certain.
-    portrait: {fileID: 0}
+    text: I... keep thinking about what Ambrose said. He sounded- way too certain.
+    portrait: {fileID: -3484293881461761212, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Ren
     text: Maybe he believes that we're just diggin' ourselves into a hole. Let him
       believe it! We'll just defy his prophecies and all that.
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Maya
     text: 'His warnings feel... too real. We should still prepare accordingly, Ren. '
-    portrait: {fileID: 0}
+    portrait: {fileID: 2658767857252417990, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Rio
     text: Fine by me! We can argue about destiny and allat after we make it through
       the next ambush, yeah?
-    portrait: {fileID: 0}
+    portrait: {fileID: 1064983608440181949, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Benevolent One
     text: Keep moving together. Fear is loudest when it gets you alone.
     portrait: {fileID: 0}

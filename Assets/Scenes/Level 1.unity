@@ -6220,6 +6220,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!4 &641583856
 Transform:
   m_ObjectHideFlags: 0
@@ -16923,6 +16924,7 @@ MonoBehaviour:
   playerTag: Player
   startOnEnter: 1
   battleEnemies: []
+  battleMusic: {fileID: 0}
 --- !u!61 &910000004
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -88543,6 +88545,7 @@ MonoBehaviour:
   startOnEnter: 1
   battleEnemies:
   - {fileID: 11400000, guid: a0d48d13709e4d7ebc3232dc7cb047be, type: 2}
+  battleMusic: {fileID: 6694305526364166196}
 --- !u!61 &2104984667
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -88646,6 +88649,76 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: db53eaf345e8c2149b583f2da33734d7, type: 3}
+--- !u!1001 &6694305526364166195
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1793085577569427130, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_Name
+      value: AudioSourceForSP
+      objectReference: {fileID: 0}
+    - target: {fileID: 3853903358959606708, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3853903358959606708, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -34.82404
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -21.16786
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616011538379653744, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+--- !u!82 &6694305526364166196 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 3853903358959606708, guid: a8c5038d45167194eb9caf30380936cc, type: 3}
+  m_PrefabInstance: {fileID: 6694305526364166195}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8608969744575183825
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88785,3 +88858,4 @@ SceneRoots:
   - {fileID: 307954087}
   - {fileID: 910000002}
   - {fileID: 641583856}
+  - {fileID: 6694305526364166195}

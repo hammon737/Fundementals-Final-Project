@@ -15,4 +15,4 @@ MonoBehaviour:
   displayName: Heal
   mpCost: 5
   effect: 0
-  power: 600
+  power: 900

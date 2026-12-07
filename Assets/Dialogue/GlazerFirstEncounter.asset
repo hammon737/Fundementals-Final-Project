@@ -14,36 +14,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   entries:
   - speaker: Ren
-    text: There! It's you, ???!
-    portrait: {fileID: 0}
-  - speaker: ???
+    text: There! It's you, Ambrose!
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
+  - speaker: Ambrose
     text: Ren... I commend you for making it to this point. Without your efforts,
       I may have never found this place.
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
   - speaker: Kiri
     text: Ren's efforts...?
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: -3484293881461761212, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
+  - speaker: Ambrose
     text: Yes.
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  - speaker: Ambrose
     text: Ren's abilities... their proficiency, their power to evolve... the Malevolence
       has taken a genuine interest in it...
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  - speaker: Ambrose
     text: And thus - it subconsciously led all of you right where it wanted you.
       Straight to where it sleeps...
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  - speaker: Ambrose
     text: To prepare to see Ren with its own eyes, at worlds' end. And when they
       finally intersect-
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
   - speaker: Ren
     text: No way I'm going to go with that thing...
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Ren
     text: I'm not going to let you dictate what I do...! This is MY LIFE!
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Ren
     text: NOT YOURS!
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}

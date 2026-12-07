@@ -13,44 +13,43 @@ MonoBehaviour:
   m_Name: FinalGlazerDialogue
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   entries:
-  - speaker: ???
+  - speaker: Ambrose
     text: What...? How did the lot of you make it this far?
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: 23cbcb2c6c4141e4b9385a973dcf3d52, type: 3}
   - speaker: Ren
     text: We followed your magical power... why wouldn't we, when everything is on
       the line?
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Maya
     text: 'We must destroy the Malevolence here and now. And you shall not get in
-      our way, ???. '
-    portrait: {fileID: 0}
-  - speaker: ???
+      our way, Ambrose. '
+    portrait: {fileID: 2658767857252417990, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
+  - speaker: Ambrose
     text: I had a feeling that this would happen.
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  - speaker: Ambrose
     text: The four of you have been guided here by the damned fool that calls himself
       a god. Walking along his path of so-called virtue, you aim to destroy the Malevolence
-      and allow your world to fall to ruin. That... I cannot let happen. He MUST
-      rise again... no matter the cost.
-    portrait: {fileID: 0}
+      and allow your world to fall to ruin. That... I cannot let happen.
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
   - speaker: Kiri
     text: You'd give away your life for the end of the world?!
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: -3484293881461761212, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
+  - speaker: Ambrose
     text: You do not know the pain that this accursed world has granted me. You are
       all but mere children... there is nothing that you could possibly understand!
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
   - speaker: Ren
     text: Even so...
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Ren
     text: We love our home... and it isn't your right to put your grubby little hands
       on it!
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
+  - speaker: Ambrose
     text: Then, TRY ME!
-    portrait: {fileID: 0}
-  - speaker: ???
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}
+  - speaker: Ambrose
     text: TRY ME, HUMAN SCUM! TRY TO OVERCOME THAT WHICH LIES BEYOND YOUR FEEBLE
       UNDERSTANDING!
-    portrait: {fileID: 0}
+    portrait: {fileID: 4327991626005958421, guid: fdbf1bc186d0bee4db9dc62b8314e776, type: 3}

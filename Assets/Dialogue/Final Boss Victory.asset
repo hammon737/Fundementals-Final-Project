@@ -15,20 +15,20 @@ MonoBehaviour:
   entries:
   - speaker: Ren
     text: It's over... The Malevolence is gone.
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Maya
     text: The darkness is lifting. We really did it!
-    portrait: {fileID: 0}
+    portrait: {fileID: 2658767857252417990, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Kiri
     text: W-WE WOOOOOON!
-    portrait: {fileID: 0}
+    portrait: {fileID: -3484293881461761212, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Rio
     text: Let's get the hell outta here already...! I need a naaaaap...
-    portrait: {fileID: 0}
+    portrait: {fileID: 1064983608440181949, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}
   - speaker: Benevolent One
     text: The future is yours now. Congratulations, all of you... I give you all
       my utmost thanks.
     portrait: {fileID: 0}
   - speaker: Ren
     text: ...Right. Thank you for everything, sir.
-    portrait: {fileID: 0}
+    portrait: {fileID: 2077393603658830619, guid: ae29b7bb5d1870e41a5707b35ce58d7e, type: 3}

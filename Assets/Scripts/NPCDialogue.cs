@@ -12,6 +12,7 @@ public class NPCDialogue : MonoBehaviour
     // Enable for cutscene dialogue that should begin on contact; leave off for E-key interactions.
     [SerializeField] bool startOnEnter;
     [SerializeField] EnemyDefinition[] battleEnemies = Array.Empty<EnemyDefinition>();
+    [SerializeField] AudioSource battleMusic;
 
     bool playerInRange;
     bool waitingForDialogue;
@@ -117,6 +118,8 @@ public class NPCDialogue : MonoBehaviour
 
         waitingForBattle = true;
         battleSystem.BattleClosed += ResumePlayerAfterBattle;
+        if (battleMusic != null)
+            battleMusic.Play();
     }
 
     private void ResumePlayerAfterBattle()
@@ -124,6 +127,8 @@ public class NPCDialogue : MonoBehaviour
         bool wasVictory = battleSystem != null && battleSystem.LastBattleWasVictory;
         if (battleSystem != null)
             battleSystem.BattleClosed -= ResumePlayerAfterBattle;
+        if (battleMusic != null)
+            battleMusic.Stop();
         waitingForBattle = false;
         if (playerMovement != null)
             playerMovement.SetMovementPaused(false);
@@ -138,6 +143,8 @@ public class NPCDialogue : MonoBehaviour
     {
         if (battleSystem != null)
             battleSystem.BattleClosed -= ResumePlayerAfterBattle;
+        if (battleMusic != null)
+            battleMusic.Stop();
         if (playerMovement != null && (waitingForDialogue || waitingForBattle))
             playerMovement.SetMovementPaused(false);
     }

@@ -62,6 +62,7 @@ public class BattleSystem : MonoBehaviour
     [SerializeField] private TMP_FontAsset battleOptionsFont;
     [SerializeField] private TMP_FontAsset statusFont;
 
+    private TMP_FontAsset commandArrowFont;
     readonly List<EnemyState> enemies = new List<EnemyState>();
     readonly List<EnemyUI> enemyRows = new List<EnemyUI>();
     readonly List<PartyMemberUI> partyRows = new List<PartyMemberUI>();
@@ -116,6 +117,9 @@ public class BattleSystem : MonoBehaviour
     {
         if (gameState == null)
             gameState = GameState.Instance;
+        commandArrowFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+        if (commandArrowFont == null)
+            Debug.LogError("BattleSystem could not load the Liberation Sans font for command arrows.", this);
         // Create the reusable HUD before a trigger can ask this component to start combat.
         BuildUI();
         battlePanel.SetActive(false);
@@ -328,7 +332,7 @@ public class BattleSystem : MonoBehaviour
         OpenSpellMenu(user, skills);
     }
 
-    private void CastSkill(SkillDefinition skill, EnemyState damageTarget = null)
+    private void CastSkill(SkillDefinition skill, EnemyState damageTarget = null, PartyMemberState healingTarget = null)
     {
         if (!CanAct() || skill == null) return;
         // Validate resources and targets before consuming MP or applying a skill effect.
@@ -341,7 +345,6 @@ public class BattleSystem : MonoBehaviour
             return;
         }
 
-        PartyMemberState healingTarget = null;
         if (skill.Effect == SkillEffect.DamageEnemy)
         {
             if (damageTarget == null || damageTarget.HP <= 0)
@@ -354,8 +357,7 @@ public class BattleSystem : MonoBehaviour
         }
         else if (skill.Effect == SkillEffect.HealParty)
         {
-            healingTarget = FindMostInjuredMember();
-            if (healingTarget == null)
+            if (healingTarget == null || !healingTarget.IsAlive || healingTarget.CurrentHP >= healingTarget.MaxHP)
             {
                 SetMessage("No party member needs healing.");
                 CloseSpellMenu();
@@ -378,7 +380,8 @@ public class BattleSystem : MonoBehaviour
         {
             int restored = Mathf.Min(skill.Power, healingTarget.MaxHP - healingTarget.CurrentHP);
             healingTarget.CurrentHP += restored;
-            SetMessage(user.Character.DisplayName + " uses " + skill.DisplayName + " to restore " + restored + " HP.");
+            SetMessage(user.Character.DisplayName + " uses " + skill.DisplayName + " on " +
+                       healingTarget.Character.DisplayName + " to restore " + restored + " HP.");
         }
         else if (skill.Effect == SkillEffect.BoostStats)
         {
@@ -399,6 +402,12 @@ public class BattleSystem : MonoBehaviour
     public void Flee()
     {
         if (!CanAct()) return;
+        if (IsUnescapableBossEncounter())
+        {
+            SetMessage("You cannot run now!");
+            return;
+        }
+
         // Escape is a coin flip; failure consumes the party's action and triggers the enemy phase.
         if (Random.value < 0.5f)
         {
@@ -655,20 +664,25 @@ public class BattleSystem : MonoBehaviour
 
     private IEnumerator CloseBattleAfterDelay(bool finalBossDefeated = false, bool loadGameOver = false)
     {
+        if (loadGameOver)
+        {
+            BattleClosed?.Invoke();
+            if (battlePanel != null)
+                battlePanel.SetActive(false);
+            if (transitionCurtain != null)
+                transitionCurtain.gameObject.SetActive(false);
+            isTransitioning = false;
+            SceneManager.LoadScene("GameOver");
+            yield break;
+        }
+
         // The slowed final-boss defeat clip and its phase transition need extra playback time.
         float displayDelay = finalBossDefeated
             ? FinalBossDefeatDisplayDelay
             : BattleResultDisplayDelay;
         yield return new WaitForSecondsRealtime(displayDelay);
         if (battlePanel != null && !isBattleActive)
-            yield return TransitionOutOfBattle(loadGameOver);
-        if (loadGameOver)
-        {
-            // The battle canvas persists across scenes; hide its black curtain so GameOver can fade in.
-            if (transitionCurtain != null)
-                transitionCurtain.gameObject.SetActive(false);
-            SceneManager.LoadScene("GameOver");
-        }
+            yield return TransitionOutOfBattle();
     }
 
     private bool CanAct()
@@ -712,6 +726,18 @@ public class BattleSystem : MonoBehaviour
             return;
         }
 
+        isResolvingTurn = true;
+        RefreshUI();
+        StartCoroutine(ShowNextPartyTurn());
+    }
+
+    private IEnumerator ShowNextPartyTurn()
+    {
+        yield return new WaitForSecondsRealtime(Mathf.Max(0f, actionDelay));
+        if (!isBattleActive)
+            yield break;
+
+        isResolvingTurn = false;
         PartyMemberState next = GetCurrentLivingMember();
         SetMessage(next != null ? next.Character.DisplayName + "'s turn. Choose an action." : "Choose the next party action.");
         RefreshUI();
@@ -853,23 +879,19 @@ public class BattleSystem : MonoBehaviour
         }
     }
 
-    private PartyMemberState FindMostInjuredMember()
+    private bool IsUnescapableBossEncounter()
     {
-        // Healing targets the living member with the lowest HP percentage, not the lowest raw HP.
-        PartyMemberState result = null;
-        float lowestHealthRatio = 1f;
-        foreach (PartyMemberState member in gameState.Party)
+        foreach (EnemyState enemy in enemies)
         {
-            if (member == null || !member.IsAlive || member.CurrentHP >= member.MaxHP)
-                continue;
-            float ratio = (float)member.CurrentHP / member.MaxHP;
-            if (ratio < lowestHealthRatio)
-            {
-                lowestHealthRatio = ratio;
-                result = member;
-            }
+            if (enemy.Definition != null && enemy.Definition.DisplayName == "Sephiroth")
+                return true;
         }
-        return result;
+
+        foreach (EnemyUI enemy in enemyRows)
+            if (enemy.finalBossPhases != null)
+                return true;
+
+        return false;
     }
 
     private void AddStatBoost(Dictionary<PartyMemberState, int> boosts, PartyMemberState member, int amount)
@@ -1264,7 +1286,7 @@ public class BattleSystem : MonoBehaviour
         button.onClick.AddListener(action);
         actionButtons[index] = button;
         actionBackgrounds[index] = background;
-        actionIndicators[index] = CreateText("Selection Arrow", buttonObject.transform, new Vector2(0.02f, 0f), new Vector2(0.22f, 1f), 20, TextAnchor.MiddleCenter, AccentColor, FontStyle.Bold);
+        actionIndicators[index] = CreateText("Selection Arrow", buttonObject.transform, new Vector2(0.02f, 0f), new Vector2(0.22f, 1f), 20, TextAnchor.MiddleCenter, AccentColor, FontStyle.Bold, commandArrowFont);
         actionIndicators[index].text = string.Empty;
         TextMeshProUGUI label = CreateText("Action Label", buttonObject.transform, new Vector2(0.22f, 0f), new Vector2(0.76f, 1f), 17, TextAnchor.MiddleLeft, Color.white, FontStyle.Normal, battleOptionsFont);
         label.text = ActionLabels[index];
@@ -1439,14 +1461,14 @@ public class BattleSystem : MonoBehaviour
             backgrounds[i].color = selected
                 ? new Color(0.075f, 0.23f, 0.37f, 1f)
                 : buttons[i].interactable ? PanelColor : new Color(0.035f, 0.045f, 0.065f, 0.75f);
-            indicators[i].text = selected ? "▶" : string.Empty;
+            indicators[i].text = selected ? "\u203A" : string.Empty;
             indicators[i].color = selected ? AccentColor : MutedColor;
         }
     }
 
     private void OpenSpellMenu(PartyMemberState user, List<SkillDefinition> skills)
     {
-        // Damage spells lead to target selection; healing and buffs resolve without an enemy target.
+        // Damage and healing skills lead to target selection; stat boosts resolve immediately.
         isSpellMenuOpen = true;
         selectedSpellIndex = 0;
         spellMenuTitle.text = user.Character.DisplayName + " - Spells (" + user.CurrentMP + " MP)";
@@ -1456,9 +1478,13 @@ public class BattleSystem : MonoBehaviour
         {
             SkillDefinition skill = skills[i];
             bool canCast = user.CurrentMP >= skill.MPCost;
-            UnityEngine.Events.UnityAction selectSkill = skill.Effect == SkillEffect.DamageEnemy
-                ? (UnityEngine.Events.UnityAction)(() => OpenEnemyTargetMenu(target => CastSkill(skill, target), true))
-                : () => CastSkill(skill);
+            UnityEngine.Events.UnityAction selectSkill;
+            if (skill.Effect == SkillEffect.DamageEnemy)
+                selectSkill = () => OpenEnemyTargetMenu(target => CastSkill(skill, target), true);
+            else if (skill.Effect == SkillEffect.HealParty)
+                selectSkill = () => OpenPartyTargetMenu(skill);
+            else
+                selectSkill = () => CastSkill(skill);
             CreateSpellButton(skill.DisplayName, skill.MPCost + " MP", i, skills.Count + 1, canCast, selectSkill);
         }
         CreateSpellButton("Back", "Esc", skills.Count, skills.Count + 1, true, CloseSpellMenu);
@@ -1466,6 +1492,58 @@ public class BattleSystem : MonoBehaviour
         spellMenuRoot.SetActive(true);
         SetButtons(CanAct());
         RefreshSpellSelection();
+    }
+
+    private void OpenPartyTargetMenu(SkillDefinition skill)
+    {
+        List<PartyMemberState> injuredMembers = new List<PartyMemberState>();
+        foreach (PartyMemberState member in gameState.Party)
+        {
+            if (member != null && member.IsAlive && member.CurrentHP < member.MaxHP)
+                injuredMembers.Add(member);
+        }
+
+        if (injuredMembers.Count == 0)
+        {
+            CloseSpellMenu();
+            SetMessage("No party member needs healing.");
+            RefreshUI();
+            return;
+        }
+
+        isTargetMenuOpen = true;
+        isSpellMenuOpen = false;
+        returnToSpellMenuAfterTarget = true;
+        controlsText.text = "↑ / ↓ Target     Enter Confirm     Esc Back";
+        spellMenuRoot.SetActive(false);
+        targetMenuTitle.text = "Select a party member";
+        ClearChoiceItems(targetMenuRoot.transform, targetMenuTitle, targetButtons, targetBackgrounds, targetIndicators);
+
+        for (int i = 0; i < injuredMembers.Count; i++)
+        {
+            PartyMemberState target = injuredMembers[i];
+            string label = target.Character.DisplayName + "  (" + target.CurrentHP + " / " + target.MaxHP + " HP)";
+            CreateTargetButton(label, i, injuredMembers.Count + 1, () => SelectPartyHealTarget(skill, target));
+        }
+        CreateTargetButton("Back", injuredMembers.Count, injuredMembers.Count + 1, () => CloseEnemyTargetMenu(true));
+        selectedTargetIndex = 0;
+        targetMenuRoot.SetActive(true);
+        SetButtons(CanAct());
+        RefreshTargetSelection();
+    }
+
+    private void SelectPartyHealTarget(SkillDefinition skill, PartyMemberState target)
+    {
+        if (!CanAct() || target == null || !target.IsAlive || target.CurrentHP >= target.MaxHP)
+        {
+            CloseEnemyTargetMenu(true);
+            SetMessage("That party member is no longer a valid target.");
+            RefreshUI();
+            return;
+        }
+
+        CloseEnemyTargetMenu(false);
+        CastSkill(skill, null, target);
     }
 
     private void CreateSpellButton(string label, string cost, int index, int rowCount, bool interactable, UnityEngine.Events.UnityAction action)
@@ -1561,7 +1639,7 @@ public class BattleSystem : MonoBehaviour
                 root = row,
                 background = panel.GetComponent<Image>(),
                 outline = outline,
-                turnIndicator = CreateText("Turn Indicator", panel.transform, new Vector2(0.02f, 0.78f), new Vector2(0.15f, 0.98f), 13, TextAnchor.MiddleCenter, AccentColor, FontStyle.Bold),
+                turnIndicator = CreateText("Turn Indicator", panel.transform, new Vector2(0.02f, 0.78f), new Vector2(0.15f, 0.98f), 13, TextAnchor.MiddleCenter, AccentColor, FontStyle.Bold, commandArrowFont),
                 nameText = CreateText("Name", panel.transform, new Vector2(0.14f, 0.78f), new Vector2(0.98f, 0.98f), 15, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold, statusFont),
                 statsText = CreateText("Stats", panel.transform, new Vector2(0.04f, 0.58f), new Vector2(0.98f, 0.77f), 10, TextAnchor.MiddleLeft, MutedColor, FontStyle.Normal),
                 hpText = CreateText("HP Value", panel.transform, new Vector2(0.04f, 0.36f), new Vector2(0.98f, 0.57f), 12, TextAnchor.MiddleLeft, Color.white, FontStyle.Normal, statusFont),
@@ -1783,7 +1861,7 @@ public class BattleSystem : MonoBehaviour
             SetGauge(row.hpFill, member.CurrentHP, member.MaxHP);
             SetGauge(row.mpFill, member.CurrentMP, member.MaxMP);
             bool isCurrent = isBattleActive && !isResolvingTurn && !isTransitioning && member.IsAlive && i == currentMemberIndex;
-            row.turnIndicator.text = isCurrent ? "▶" : string.Empty;
+            row.turnIndicator.text = isCurrent ? "\u203A" : string.Empty;
             row.background.color = isCurrent
                 ? new Color(0.07f, 0.16f, 0.25f, 1f)
                 : member.IsAlive ? new Color(0.025f, 0.075f, 0.12f, 0.96f) : new Color(0.055f, 0.055f, 0.07f, 0.85f);
