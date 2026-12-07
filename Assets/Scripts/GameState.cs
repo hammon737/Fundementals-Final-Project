@@ -33,6 +33,7 @@ public class GameState : MonoBehaviour
 
         // Keep the game-wide party and inventory alive when scenes are replaced.
         Instance = this;
+        transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
         if (party.Count == 0)
             StartNewGame();
@@ -63,6 +64,18 @@ public class GameState : MonoBehaviour
 
         AddStartingItems();
         InventoryChanged?.Invoke();
+    }
+
+    public void RestorePartyAfterDefeat()
+    {
+        // Reloading a defeated run must not leave the persistent party unable to enter any battle.
+        foreach (PartyMemberState member in party)
+        {
+            if (member == null || member.Character == null)
+                continue;
+            member.CurrentHP = member.MaxHP;
+            member.CurrentMP = member.MaxMP;
+        }
     }
 
     private void AddStartingItems()

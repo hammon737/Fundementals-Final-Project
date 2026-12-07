@@ -19,14 +19,12 @@ public class LevelManager : MonoBehaviour
     private void Awake()
     {
         string activeScene = SceneManager.GetActiveScene().name;
-        for (int i = 0; i < StorySequence.Length; i++)
-        {
-            if (StorySequence[i] == activeScene)
-            {
-                retrySceneName = activeScene;
-                break;
-            }
-        }
+        if (activeScene != "MainMenu" &&
+            activeScene != "TitleScreen" &&
+            activeScene != "Story Recap" &&
+            activeScene != "GameOver" &&
+            activeScene != "Credits")
+            retrySceneName = activeScene;
     }
 
     public void LoadGame()
@@ -105,6 +103,8 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
+        if (GameState.Instance != null)
+            GameState.Instance.RestorePartyAfterDefeat();
         SceneManager.LoadScene(retrySceneName);
     }
 

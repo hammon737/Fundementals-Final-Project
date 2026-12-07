@@ -177,7 +177,6 @@ public class DialogueSystem : MonoBehaviour
 		if (canvas == null)
 		{
 			GameObject canvasObject = new GameObject("Dialogue Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-			DontDestroyOnLoad(canvasObject);
 			canvas = canvasObject.GetComponent<Canvas>();
 			canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 			CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();

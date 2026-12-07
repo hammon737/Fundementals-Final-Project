@@ -115,8 +115,10 @@ public class BattleSystem : MonoBehaviour
 
     private void Awake()
     {
-        if (gameState == null)
+        if (GameState.Instance != null)
             gameState = GameState.Instance;
+        else if (gameState == null)
+            gameState = FindAnyObjectByType<GameState>();
         commandArrowFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
         if (commandArrowFont == null)
             Debug.LogError("BattleSystem could not load the Liberation Sans font for command arrows.", this);
@@ -189,8 +191,10 @@ public class BattleSystem : MonoBehaviour
         DialogueSystem dialogueSystem = FindAnyObjectByType<DialogueSystem>();
         if (dialogueSystem != null)
             dialogueSystem.Close();
-        if (gameState == null)
+        if (GameState.Instance != null)
             gameState = GameState.Instance;
+        else if (gameState == null)
+            gameState = FindAnyObjectByType<GameState>();
         if (gameState == null || encounterEnemies == null || encounterEnemies.Length == 0)
         {
             Debug.LogError("A GameState and at least one enemy are required to start a battle.", this);
@@ -666,6 +670,9 @@ public class BattleSystem : MonoBehaviour
     {
         if (loadGameOver)
         {
+            yield return new WaitForSecondsRealtime(BattleResultDisplayDelay);
+            if (gameState != null)
+                gameState.RestorePartyAfterDefeat();
             BattleClosed?.Invoke();
             if (battlePanel != null)
                 battlePanel.SetActive(false);
@@ -1005,7 +1012,6 @@ public class BattleSystem : MonoBehaviour
         if (battleCanvas == null)
         {
             GameObject canvasObject = new GameObject("Battle Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            DontDestroyOnLoad(canvasObject);
             battleCanvas = canvasObject.GetComponent<Canvas>();
             battleCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();

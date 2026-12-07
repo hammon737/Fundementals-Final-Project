@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public sealed class CreditsRoll : MonoBehaviour
 {
     [SerializeField, TextArea(8, 40)] private string creditsText =
-        "THANK YOU FOR PLAYING\n\nCreated by\n[Your Name]\n\nWriting\n[Add credits]\n\nArt and Design\n[Add credits]\n\nMusic and Sound\n[Add credits]\n\nSpecial Thanks\n[Add credits]";
+        "Thank you for playing!\n\n";
     [SerializeField, Min(1f)] private float scrollSpeed = 45f;
     [SerializeField, Min(0f)] private float postRollPause = 2f;
     [SerializeField, Min(12f)] private float fontSize = 42f;
